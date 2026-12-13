@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>జనరల్ నాలెడ్జ్ ఆన్‌లైన్ పోటీ (Firebase)</title>
+<title>జనరల్ నాలెడ్జ్ ఆన్‌లైన్ పోటీ</title>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <style>
@@ -11,10 +11,10 @@
 html,body{height:100%;font-family:"Noto Sans Telugu","Nirmala UI","Gautami",system-ui,sans-serif;background:#0f1b3d;color:#fff}
 body{overflow:hidden}
 button{font-family:inherit;cursor:pointer;touch-action:manipulation}
-.screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;overflow-y:auto;padding:16px 14px 30px;background:radial-gradient(circle at 20% 0,#2b4bb4 0,#0f1b3d 60%)}
+.screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;overflow-y:auto;padding:16px 14px 40px;background:radial-gradient(circle at 20% 0,#2b4bb4 0,#0f1b3d 60%)}
 .screen.on{display:flex}
-.card{width:100%;max-width:520px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:16px;margin-top:12px}
-h1{font-size:clamp(22px,6vw,32px);text-align:center;line-height:1.3}
+.card{width:100%;max-width:560px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:16px;margin-top:12px}
+h1{font-size:clamp(22px,6vw,32px);text-align:center;line-height:1.3;user-select:none}
 h1 small{display:block;font-size:.5em;color:#ffd54a;margin-top:4px}
 h2{font-size:20px;text-align:center;margin-bottom:6px}
 .lbl{font-size:15px;color:#cfd8ff;margin:10px 0 6px}
@@ -26,29 +26,28 @@ input[type=text],input[type=tel]{width:100%;padding:12px;border-radius:12px;bord
 .green{background:linear-gradient(90deg,#00c853,#64dd17)}
 .blue{background:linear-gradient(90deg,#2962ff,#448aff)}
 .orange{background:linear-gradient(90deg,#ff6d00,#ffab00)}
-.or{text-align:center;margin:14px 0 0;color:#9fb0e8}
-.seg{display:flex;gap:8px}
-.seg button{flex:1;padding:11px 0;border-radius:12px;border:2px solid #4c66c9;background:transparent;color:#fff;font-size:17px;font-weight:700}
+.red{background:linear-gradient(90deg,#d50000,#ff5252)}
+.or{text-align:center;margin:16px 0 0;color:#9fb0e8}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{flex:1 0 22%;padding:11px 0;border-radius:12px;border:2px solid #4c66c9;background:transparent;color:#fff;font-size:16px;font-weight:700}
 .seg button.sel{background:#ffd54a;color:#1b2550;border-color:#ffd54a}
-.chk{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:15px}
-.chk input{width:22px;height:22px}
 .code{font-size:52px;font-weight:900;letter-spacing:10px;color:#ffd54a;text-align:center}
 .small{font-size:13px;color:#b8c4f0;text-align:center;line-height:1.6;word-break:break-all}
 .share{display:flex;gap:8px;margin-top:10px}
 .share button{flex:1;padding:12px;border:none;border-radius:12px;color:#fff;font-weight:700;font-size:15px}
-.plist{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.chip{background:rgba(255,255,255,.15);padding:7px 12px;border-radius:20px;font-weight:700;font-size:15px}
-.chip.off{opacity:.4;text-decoration:line-through}
-.msg{margin-top:10px;text-align:center;color:#ffd54a;font-weight:700;min-height:1.4em}
+.msg{margin-top:10px;text-align:center;color:#ffd54a;font-weight:700;min-height:1.4em;line-height:1.5}
 .err{color:#ff8a80}
 .spin{display:inline-block;animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 .rules{font-size:14px;line-height:1.7;color:#dfe5ff}
 .rules li{margin-left:18px}
-.links{margin-top:14px;display:flex;flex-direction:column;gap:10px;width:100%;max-width:520px}
+.links{margin-top:14px;display:flex;flex-direction:column;gap:10px;width:100%;max-width:560px}
 .links a{display:block;text-align:center;padding:12px;border-radius:12px;color:#fff;text-decoration:none;font-weight:700;font-size:16px}
 .wa{background:#25d366}.yt{background:#ff0000}
-.credit{margin-top:12px;font-size:13px;color:#9fb0e8;text-align:center}
+.credit{margin-top:16px;font-size:14px;color:#ffd54a;text-align:center;font-weight:700;line-height:1.6;padding:10px 14px;border-top:1px solid rgba(255,255,255,.15);max-width:560px}
+.photo{width:110px;height:110px;border-radius:50%;object-fit:cover;border:4px solid #ffd54a;box-shadow:0 6px 18px rgba(0,0,0,.4);margin:4px 0 10px;flex:0 0 auto}
+.stats{display:flex;gap:8px;justify-content:center;margin-top:6px;flex-wrap:wrap}
+.stats span{background:rgba(255,255,255,.12);padding:6px 12px;border-radius:20px;font-weight:700;font-size:14px}
 
 /* countdown */
 #count{justify-content:center;background:#0f1b3d}
@@ -56,20 +55,20 @@ input[type=text],input[type=tel]{width:100%;padding:12px;border-radius:12px;bord
 #count .small{font-size:18px;color:#cfd8ff}
 
 /* game */
-#game{padding:10px 10px 12px;background:#0f1b3d}
+#game{padding:10px 10px 20px;background:#0f1b3d}
 .gtop{width:100%;max-width:640px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .gname{font-weight:800;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
-.clock{font-size:26px;font-weight:900;color:#ffd54a;background:rgba(0,0,0,.3);border:3px solid #ffd54a;border-radius:30px;padding:2px 16px}
+.clock{font-size:24px;font-weight:900;color:#ffd54a;background:rgba(0,0,0,.3);border:3px solid #ffd54a;border-radius:30px;padding:2px 14px}
 .clock.hurry{color:#ff5252;border-color:#ff1744;animation:beat 1s infinite}
 @keyframes beat{50%{transform:scale(1.1)}}
 .gsc{display:flex;gap:6px;font-weight:800;font-size:17px}
 .gsc b{background:rgba(255,255,255,.15);padding:3px 10px;border-radius:20px}
-.qbox{width:100%;max-width:640px;margin-top:12px}
+.qbox{width:100%;max-width:640px;margin-top:14px}
 .qno{font-size:13px;color:#9fb0e8;margin-bottom:4px}
-.q{background:#fff;color:#13204a;border-radius:16px;padding:16px;font-size:clamp(18px,5vw,26px);font-weight:700;line-height:1.4;min-height:4.2em;display:flex;align-items:center;justify-content:center;text-align:center}
+.q{background:#fff;color:#13204a;border-radius:16px;padding:16px;font-size:clamp(18px,5vw,26px);font-weight:700;line-height:1.45;min-height:4.4em;display:flex;align-items:center;justify-content:center;text-align:center}
 .opts{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
 @media (min-width:600px){.opts{grid-template-columns:1fr 1fr}}
-.opt{border:none;border-radius:14px;background:#1e5bd8;color:#fff;font-size:clamp(17px,4.6vw,22px);font-weight:700;padding:14px 10px;line-height:1.3;box-shadow:0 4px 0 #0d3a96}
+.opt{border:none;border-radius:14px;background:#1e5bd8;color:#fff;font-size:clamp(16px,4.4vw,22px);font-weight:700;padding:14px 10px;line-height:1.3;box-shadow:0 4px 0 #0d3a96}
 .opt:nth-child(2){background:#d81b60;box-shadow:0 4px 0 #8c0f3d}
 .opt:nth-child(3){background:#ef6c00;box-shadow:0 4px 0 #9a4500}
 .opt:nth-child(4){background:#00897b;box-shadow:0 4px 0 #00564d}
@@ -77,25 +76,17 @@ input[type=text],input[type=tel]{width:100%;padding:12px;border-radius:12px;bord
 .opt.wrong{background:#ff1744!important;animation:shake .3s}
 .opt.dim{opacity:.35}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.live{width:100%;max-width:640px;margin-top:14px;background:rgba(255,255,255,.07);border-radius:14px;padding:10px}
-.live h3{font-size:14px;color:#cfd8ff;margin-bottom:6px}
-.lr{display:flex;justify-content:space-between;padding:5px 8px;border-radius:8px;font-size:15px}
-.lr.me{background:rgba(255,213,74,.25);font-weight:800}
-#game.spect .qbox{display:none}
-#game.spect .live{font-size:18px}
-#game.spect .lr{font-size:19px;padding:8px}
-.waitbox{margin-top:40px;text-align:center;font-size:20px;line-height:1.7}
 
-/* result */
-#result{background:radial-gradient(circle at 50% 0,#6a3bd1 0,#0f1b3d 65%)}
+/* boards */
+.lr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;font-size:15px;margin-bottom:4px;background:rgba(255,255,255,.06)}
+.lr.me{background:rgba(255,213,74,.28);font-weight:800}
+.lr .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lr .st{font-size:12px;opacity:.85;white-space:nowrap}
+.lr .sc{font-weight:800;white-space:nowrap}
 .trophy{font-size:70px;margin-top:6px}
 .win{font-size:clamp(22px,6vw,32px);font-weight:900;color:#ffd54a;text-align:center;margin:6px 0 4px}
-.row{display:flex;align-items:center;gap:10px;padding:11px;border-radius:14px;margin-bottom:8px;background:rgba(255,255,255,.1)}
-.row.me{background:rgba(255,213,74,.28)}
-.row .m{font-size:24px;width:40px;text-align:center;font-weight:800}
-.row .n{flex:1;font-weight:800;font-size:17px;overflow:hidden;text-overflow:ellipsis}
-.row .s{text-align:right;font-size:13px;line-height:1.4}
-.row .s b{font-size:21px}
+.myscore{font-size:20px;text-align:center;line-height:1.7}
+.myscore b{font-size:34px;color:#ffd54a}
 #mute{position:fixed;left:8px;bottom:8px;z-index:9;border:none;background:rgba(0,0,0,.45);color:#fff;border-radius:20px;padding:6px 10px;font-size:15px}
 .conf{position:fixed;top:-20px;width:10px;height:16px;z-index:30;animation:fall linear forwards;pointer-events:none}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
@@ -105,71 +96,69 @@ input[type=text],input[type=tel]{width:100%;padding:12px;border-radius:12px;bord
 
 <!-- HOME -->
 <section id="home" class="screen on">
-  <h1>🧠 జనరల్ నాలెడ్జ్ ఆన్‌లైన్ పోటీ<small>ఒకే లింక్ – ఎవరి మొబైల్‌లో వారు – అందరూ ఒకేసారి!</small></h1>
+  <img class="photo" alt="కొల్లి తాతబాబు" src="data:image/jpeg;base64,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">
+  <h1 id="title">🧠 జనరల్ నాలెడ్జ్ ఆన్‌లైన్ పోటీ<small>కోడ్ ఎంటర్ చేయండి – వెంటనే ఆట మొదలు!</small></h1>
   <div class="card">
     <div class="lbl">✏️ మీ పేరు</div>
-    <input type="text" id="nameIn" maxlength="16" placeholder="మీ పేరు రాయండి">
-
-    <div class="lbl">🔢 పోటీ కోడ్ (టీచర్ ఇచ్చిన 4 అంకెలు)</div>
+    <input type="text" id="nameIn" maxlength="20" placeholder="మీ పేరు రాయండి">
+    <div class="lbl">🔢 పోటీ కోడ్ (4 అంకెలు)</div>
     <input type="tel" id="codeIn" maxlength="4" inputmode="numeric" placeholder="____">
-    <button class="big blue" id="joinBtn">🙋 పోటీలో చేరండి</button>
+    <button class="big green" id="joinBtn">▶ చేరి ఆట ప్రారంభించండి</button>
+    <div class="msg" id="homeMsg"></div>
 
     <div id="adminBox" style="display:none">
       <div class="or">— అడ్మిన్ (టీచర్) మాత్రమే —</div>
+      <div class="lbl">⏱️ ఒక్కొక్కరికి ఆట సమయం</div>
+      <div class="seg" id="segT">
+        <button data-v="2">2 ని.</button><button data-v="5">5 ని.</button><button data-v="10" class="sel">10 ని.</button><button data-v="15">15 ని.</button>
+        <button data-v="20">20 ని.</button><button data-v="25">25 ని.</button><button data-v="30">30 ని.</button>
+      </div>
       <button class="big orange" id="createBtn">👩‍🏫 కొత్త పోటీ సృష్టించండి</button>
+      <button class="big blue" id="resumeHostBtn" style="display:none"></button>
     </div>
-    <div class="msg" id="homeMsg"></div>
   </div>
 
   <div class="card rules">
     <b>📜 ఎలా ఆడాలి?</b>
     <ul>
-      <li>టీచర్ పోటీ సృష్టించి 4 అంకెల కోడ్, లింక్ పంపుతారు.</li>
-      <li>ఆ లింక్‌ను వాట్సాప్‌లో పంపండి. పిల్లలు లింక్ తెరిచి పేరు రాసి "చేరండి" నొక్కాలి.</li>
-      <li>అందరూ చేరాక టీచర్ "ప్రారంభించండి" నొక్కుతారు – అందరి మొబైళ్ళలో ఒకేసారి ఆట మొదలవుతుంది.</li>
-      <li>అందరికీ ఒకే ప్రశ్నలు. సరైన జవాబుకు ✔ 1 పాయింట్.</li>
-      <li>ఒకేసారి 100 మంది వరకు ఆడవచ్చు.</li>
-      <li>సమయం ముగిసేసరికి ఎక్కువ సరైన జవాబులు చెప్పినవారే <b>విజేత</b> 🏆 (సమానమైతే తక్కువ తప్పులు చేసినవారు).</li>
+      <li>టీచర్ పంపిన లింక్ తెరవండి లేదా 4 అంకెల కోడ్ రాయండి.</li>
+      <li>పేరు రాసి "చేరి ఆట ప్రారంభించండి" నొక్కగానే 3-2-1 తర్వాత మీ ఆట మొదలవుతుంది.</li>
+      <li>ప్రతి ఒక్కరికీ టీచర్ నిర్ణయించిన సమయం ఉంటుంది. సరైన జవాబుకు ✔ 1 పాయింట్.</li>
+      <li>ఒక ఆట పూర్తయ్యాక "మళ్ళీ పోటీలో పాల్గొనండి" నొక్కి మళ్ళీ ఆడవచ్చు – ప్రతిసారీ కొత్త ప్రశ్నలు వస్తాయి.</li>
+      <li>ఎక్కువ సరైన జవాబులు చెప్పినవారే <b>విజేత</b> 🏆 (సమానమైతే తక్కువ తప్పులు చేసినవారు).</li>
     </ul>
+    <div class="small" style="margin-top:8px">ప్రశ్నల అంశాలు: భారత & ప్రపంచ భూగోళం, భారత చరిత్ర, స్వాతంత్ర్య పోరాటం, జనరల్ సైన్స్, భారత రాజ్యాంగం, ఆర్థిక వ్యవస్థ, ఇతర అంశాలు</div>
   </div>
   <div class="links">
     <a class="wa" href="https://whatsapp.com/channel/0029VbEYdSF2kNFzgLrFXM0t" target="_blank" rel="noopener">📢 వాట్సాప్ ఛానల్లో చేరండి</a>
     <a class="yt" href="https://youtube.com/@jahnavikolli7351" target="_blank" rel="noopener">▶ యూట్యూబ్ ఛానల్ సబ్స్క్రైబ్ చేసుకోండి</a>
   </div>
-  <div class="credit">రూపకల్పన: కొల్లి తాతబాబు</div>
+  <div class="credit">ఈ యాప్ ఉపాధ్యాయుడు కొల్లి తాతబాబుచే డిజైన్ చేయబడినది</div>
 </section>
 
-<!-- LOBBY -->
-<section id="lobby" class="screen">
-  <h1>🏟️ పోటీ గది</h1>
+<!-- HOST DASHBOARD -->
+<section id="host" class="screen">
+  <h1>👩‍🏫 పోటీ నిర్వహణ</h1>
   <div class="card">
     <div class="small">పోటీ కోడ్</div>
-    <div class="code" id="codeShow">----</div>
-    <div id="hostShare">
-      <div class="small" id="linkShow"></div>
-      <div class="share">
-        <button style="background:#25d366" id="waShare">📲 వాట్సాప్‌లో పంపు</button>
-        <button style="background:#5c6bc0" id="copyLink">📋 లింక్ కాపీ</button>
-      </div>
+    <div class="code" id="hCode">----</div>
+    <div class="small" id="hInfo"></div>
+    <div class="small" id="hLink"></div>
+    <div class="share">
+      <button style="background:#25d366" id="waShare">📲 వాట్సాప్‌లో పంపు</button>
+      <button style="background:#5c6bc0" id="copyLink">📋 లింక్ కాపీ</button>
     </div>
+    <div class="msg" id="hostMsg"></div>
   </div>
   <div class="card">
-    <h2>👥 చేరినవారు: <span id="pcount">0</span></h2>
-    <div class="plist" id="plist"></div>
+    <h2>📊 లైవ్ స్కోర్‌బోర్డ్</h2>
+    <div class="stats" id="hStats"></div>
+    <div id="hBoard" style="margin-top:10px"></div>
   </div>
-  <div class="card" id="hostCtl">
-    <div class="lbl">⏱️ సమయం</div>
-    <div class="seg" id="segT">
-      <button data-v="60">1 ని.</button><button data-v="120" class="sel">2 ని.</button><button data-v="180">3 ని.</button><button data-v="300">5 ని.</button>
-    </div>
-    <label class="chk"><input type="checkbox" id="hostPlay" checked> నేను (హోస్ట్) కూడా ఆడతాను</label>
-    <button class="big green" id="startBtn" disabled>▶ పోటీ ప్రారంభించండి</button>
-    <div class="small" style="margin-top:6px">కనీసం 2 మంది ఉంటే ప్రారంభించవచ్చు</div>
+  <div class="card" style="background:none;border:none;padding:0">
+    <button class="big red" id="closeBtn">🏁 పోటీ ముగించి ఫలితాలు ప్రకటించండి</button>
+    <button class="big orange" id="newBtn" style="display:none">➕ కొత్త పోటీ</button>
   </div>
-  <div class="card" id="guestWait" style="text-align:center;font-size:18px;line-height:1.7">
-    ✅ మీరు పోటీలో చేరారు!<br><span class="spin">⏳</span> టీచర్ ప్రారంభించే వరకు వేచి ఉండండి...
-  </div>
-  <div class="msg" id="lobbyMsg"></div>
 </section>
 
 <!-- COUNTDOWN -->
@@ -179,7 +168,7 @@ input[type=text],input[type=tel]{width:100%;padding:12px;border-radius:12px;bord
 <section id="game" class="screen">
   <div class="gtop">
     <span class="gname" id="gName"></span>
-    <span class="clock" id="clock">2:00</span>
+    <span class="clock" id="clock">0:00</span>
     <span class="gsc"><b>✔ <span id="gR">0</span></b><b>✘ <span id="gW">0</span></b></span>
   </div>
   <div class="qbox">
@@ -187,27 +176,27 @@ input[type=text],input[type=tel]{width:100%;padding:12px;border-radius:12px;bord
     <div class="q" id="q"></div>
     <div class="opts" id="opts"></div>
   </div>
-  <div class="live"><h3>📊 లైవ్ స్కోర్‌బోర్డ్</h3><div id="board"></div></div>
 </section>
 
-<!-- WAITING FOR RESULT -->
-<section id="waitRes" class="screen">
-  <div class="waitbox">⏰ సమయం ముగిసింది!<br><span id="myFinal"></span><br><span class="spin">⏳</span> అందరి ఫలితాల కోసం వేచి ఉండండి...</div>
-</section>
-
-<!-- RESULT -->
-<section id="result" class="screen">
-  <div class="trophy">🏆</div>
-  <div class="win" id="winTxt"></div>
-  <div class="card" id="rank"></div>
+<!-- PLAYER FINISHED / RESULTS -->
+<section id="done" class="screen">
+  <div class="trophy" id="dIcon">⏰</div>
+  <div class="win" id="dTitle">మీ ఆట ముగిసింది!</div>
+  <div class="card myscore" id="dMine"></div>
+  <div class="card">
+    <h2 id="dBoardTitle">📊 ప్రస్తుత ర్యాంకులు</h2>
+    <div class="small" id="dNote"></div>
+    <div id="dBoard" style="margin-top:10px"></div>
+  </div>
   <div class="card" style="background:none;border:none;padding:0">
-    <button class="big green" id="againBtn">🔁 మళ్ళీ ఆడండి (అదే గది)</button>
-    <div class="msg" id="resMsg"></div>
+    <button class="big green" id="againBtn" style="display:none">🔁 మళ్ళీ పోటీలో పాల్గొనండి</button>
+    <div class="msg" id="againMsg"></div>
   </div>
   <div class="links">
     <a class="wa" href="https://whatsapp.com/channel/0029VbEYdSF2kNFzgLrFXM0t" target="_blank" rel="noopener">📢 వాట్సాప్ ఛానల్లో చేరండి</a>
     <a class="yt" href="https://youtube.com/@jahnavikolli7351" target="_blank" rel="noopener">▶ యూట్యూబ్ ఛానల్ సబ్స్క్రైబ్ చేసుకోండి</a>
   </div>
+  <div class="credit">ఈ యాప్ ఉపాధ్యాయుడు కొల్లి తాతబాబుచే డిజైన్ చేయబడినది</div>
 </section>
 
 <button id="mute">🔊</button>
@@ -215,129 +204,516 @@ input[type=text],input[type=tel]{width:100%;padding:12px;border-radius:12px;bord
 <script>
 /* ప్రశ్నల బ్యాంక్: [ప్రశ్న, సరైన జవాబు, తప్పు1, తప్పు2, తప్పు3] */
 const BANK = [
-["భారతదేశ రాజధాని ఏది?","న్యూఢిల్లీ","ముంబై","కోల్‌కతా","చెన్నై"],
-["ఆంధ్రప్రదేశ్ రాజధాని ఏది?","అమరావతి","విశాఖపట్నం","కర్నూలు","తిరుపతి"],
-["మన జాతీయ పక్షి ఏది?","నెమలి","చిలుక","పావురం","హంస"],
-["మన జాతీయ జంతువు ఏది?","పులి","సింహం","ఏనుగు","జింక"],
-["మన జాతీయ పుష్పం ఏది?","తామర","గులాబీ","మల్లె","బంతి"],
-["మన జాతీయ ఫలం ఏది?","మామిడి","అరటి","జామ","ఆపిల్"],
-["మన జాతీయ వృక్షం ఏది?","మర్రి","వేప","రావి","మామిడి"],
-["మన జాతీయ జలచరం ఏది?","గంగా డాల్ఫిన్","తిమింగలం","మొసలి","తాబేలు"],
-["'జనగణమన' రచయిత ఎవరు?","రవీంద్రనాథ్ ఠాగూర్","బంకించంద్ర ఛటర్జీ","సరోజినీ నాయుడు","మహాత్మా గాంధీ"],
-["'వందేమాతరం' రచయిత ఎవరు?","బంకించంద్ర ఛటర్జీ","రవీంద్రనాథ్ ఠాగూర్","సుభాష్ చంద్రబోస్","భగత్ సింగ్"],
-["భారత జాతిపిత అని ఎవరిని పిలుస్తారు?","మహాత్మా గాంధీ","జవహర్‌లాల్ నెహ్రూ","సర్దార్ పటేల్","అంబేద్కర్"],
-["భారతదేశ మొదటి ప్రధానమంత్రి ఎవరు?","జవహర్‌లాల్ నెహ్రూ","లాల్ బహదూర్ శాస్త్రి","ఇందిరా గాంధీ","రాజేంద్ర ప్రసాద్"],
-["భారతదేశ మొదటి రాష్ట్రపతి ఎవరు?","డా. రాజేంద్ర ప్రసాద్","డా. ఎస్. రాధాకృష్ణన్","జాకీర్ హుస్సేన్","వి.వి. గిరి"],
-["స్వాతంత్ర్య దినోత్సవం ఎప్పుడు?","ఆగస్టు 15","జనవరి 26","అక్టోబర్ 2","నవంబర్ 14"],
-["గణతంత్ర దినోత్సవం ఎప్పుడు?","జనవరి 26","ఆగస్టు 15","జనవరి 30","డిసెంబర్ 25"],
-["ఉపాధ్యాయ దినోత్సవం ఎప్పుడు?","సెప్టెంబర్ 5","నవంబర్ 14","అక్టోబర్ 2","జూన్ 5"],
-["బాలల దినోత్సవం ఎప్పుడు?","నవంబర్ 14","సెప్టెంబర్ 5","జనవరి 26","ఆగస్టు 29"],
-["తెలుగు భాషా దినోత్సవం ఎప్పుడు?","ఆగస్టు 29","నవంబర్ 1","సెప్టెంబర్ 5","ఫిబ్రవరి 21"],
-["ప్రపంచ పర్యావరణ దినోత్సవం ఎప్పుడు?","జూన్ 5","మార్చి 22","ఏప్రిల్ 7","డిసెంబర్ 1"],
-["భారత రాజ్యాంగ పిత ఎవరు?","డా. బి.ఆర్. అంబేద్కర్","జవహర్‌లాల్ నెహ్రూ","మహాత్మా గాంధీ","సర్దార్ పటేల్"],
-["భారత రాజ్యాంగం అమల్లోకి వచ్చిన సంవత్సరం?","1950","1947","1952","1949"],
-["జాతీయ పతాకాన్ని రూపొందించినది ఎవరు?","పింగళి వెంకయ్య","పొట్టి శ్రీరాములు","అల్లూరి సీతారామరాజు","టంగుటూరి ప్రకాశం"],
-["అశోక చక్రంలో ఎన్ని ఆకులు (గీతలు) ఉంటాయి?","24","12","20","32"],
-["జాతీయ పతాకంలో మధ్యలో ఉండే రంగు?","తెలుపు","కాషాయం","ఆకుపచ్చ","నీలం"],
-["జాతీయ చిహ్నం కింద రాసి ఉన్న నినాదం?","సత్యమేవ జయతే","జై హింద్","వందేమాతరం","జై జవాన్ జై కిసాన్"],
-["జాతీయ చిహ్నం (నాలుగు సింహాలు) ఎక్కడి స్తంభం నుండి తీసుకున్నారు?","సారనాథ్","సాంచి","ఢిల్లీ","అజంతా"],
-["'ఆంధ్ర కేసరి' అని ఎవరిని పిలుస్తారు?","టంగుటూరి ప్రకాశం పంతులు","పొట్టి శ్రీరాములు","కందుకూరి వీరేశలింగం","గురజాడ అప్పారావు"],
-["ప్రత్యేక ఆంధ్ర రాష్ట్రం కోసం ఆమరణ నిరాహార దీక్ష చేసినది?","పొట్టి శ్రీరాములు","టంగుటూరి ప్రకాశం","పింగళి వెంకయ్య","నీలం సంజీవరెడ్డి"],
-["ఆంధ్ర రాష్ట్రం ఏర్పడిన సంవత్సరం?","1953","1947","1956","1960"],
-["'ఆంధ్ర భోజుడు' అని పేరు పొందిన రాజు?","శ్రీకృష్ణదేవరాయలు","గౌతమీపుత్ర శాతకర్ణి","రాజరాజ నరేంద్రుడు","కాకతీయ రుద్రమదేవి"],
-["తెలుగులో 'ఆదికవి' ఎవరు?","నన్నయ","తిక్కన","ఎర్రన","పోతన"],
-["'విశ్వదాభిరామ వినుర వేమ' అనే మకుటం ఎవరిది?","వేమన","సుమతి శతకకర్త బద్దెన","పోతన","త్యాగరాజు"],
-["'కన్యాశుల్కం' నాటక రచయిత?","గురజాడ అప్పారావు","కందుకూరి వీరేశలింగం","శ్రీశ్రీ","విశ్వనాథ సత్యనారాయణ"],
-["మన్యం (రంప) తిరుగుబాటు నాయకుడు?","అల్లూరి సీతారామరాజు","కొమరం భీమ్","ఉయ్యాలవాడ నరసింహారెడ్డి","తాంతియా తోపే"],
-["ఆంధ్రప్రదేశ్ రాష్ట్ర పక్షి ఏది?","రామచిలుక","నెమలి","పాలపిట్ట","కోయిల"],
-["ఆంధ్రప్రదేశ్ రాష్ట్ర వృక్షం ఏది?","వేప","మర్రి","జమ్మి","కొబ్బరి"],
-["ఆంధ్రప్రదేశ్ రాష్ట్ర జంతువు ఏది?","కృష్ణ జింక","పులి","ఏనుగు","చిరుత"],
-["ఆంధ్రప్రదేశ్ రాష్ట్ర పుష్పం ఏది?","మల్లె","తామర","గులాబీ","తంగేడు"],
-["ఆంధ్రప్రదేశ్‌లో అతి పొడవైన నది?","గోదావరి","కృష్ణా","పెన్నా","తుంగభద్ర"],
-["పోలవరం ప్రాజెక్టు ఏ నదిపై ఉంది?","గోదావరి","కృష్ణా","పెన్నా","వంశధార"],
-["నాగార్జున సాగర్ ఆనకట్ట ఏ నదిపై ఉంది?","కృష్ణా","గోదావరి","తుంగభద్ర","పెన్నా"],
-["ఆంధ్రప్రదేశ్‌లో అతి పెద్ద మంచినీటి సరస్సు?","కొల్లేరు","పులికాట్","హుస్సేన్ సాగర్","చిల్కా"],
-["శ్రీహరికోట (రాకెట్ ప్రయోగ కేంద్రం) ఏ రాష్ట్రంలో ఉంది?","ఆంధ్రప్రదేశ్","తమిళనాడు","కర్ణాటక","కేరళ"],
-["కూచిపూడి నృత్యం ఏ రాష్ట్రానికి చెందినది?","ఆంధ్రప్రదేశ్","తమిళనాడు","కేరళ","ఒడిశా"],
-["భరతనాట్యం ఏ రాష్ట్రానికి చెందినది?","తమిళనాడు","కేరళ","ఆంధ్రప్రదేశ్","కర్ణాటక"],
-["కథకళి నృత్యం ఏ రాష్ట్రానికి చెందినది?","కేరళ","తమిళనాడు","ఒడిశా","మణిపూర్"],
-["తిరుమల శ్రీవేంకటేశ్వర ఆలయం ఏ కొండలపై ఉంది?","శేషాచలం","నల్లమల","అరకు","హార్సిలీ హిల్స్"],
-["సౌర కుటుంబంలో అతి పెద్ద గ్రహం?","బృహస్పతి","శని","భూమి","అంగారకుడు"],
-["'ఎర్ర గ్రహం' అని ఏ గ్రహాన్ని పిలుస్తారు?","అంగారకుడు","శుక్రుడు","బుధుడు","శని"],
-["సూర్యునికి అతి దగ్గరగా ఉన్న గ్రహం?","బుధుడు","శుక్రుడు","భూమి","అంగారకుడు"],
-["వలయాలు (రింగులు) స్పష్టంగా కనిపించే గ్రహం?","శని","భూమి","బుధుడు","అంగారకుడు"],
-["భూమికి ఉన్న సహజ ఉపగ్రహం?","చంద్రుడు","సూర్యుడు","ఆర్యభట్ట","శుక్రుడు"],
-["భారతదేశ మొదటి కృత్రిమ ఉపగ్రహం?","ఆర్యభట్ట","భాస్కర","రోహిణి","ఇన్సాట్"],
-["చంద్రుడిపై మొదట కాలుమోపిన వ్యక్తి?","నీల్ ఆర్మ్‌స్ట్రాంగ్","యూరి గగారిన్","రాకేశ్ శర్మ","కల్పనా చావ్లా"],
-["అంతరిక్షంలోకి వెళ్ళిన మొదటి భారతీయుడు?","రాకేశ్ శర్మ","కల్పనా చావ్లా","అబ్దుల్ కలాం","విక్రమ్ సారాభాయ్"],
-["చంద్రయాన్-3 చంద్రుని ఏ ధ్రువం దగ్గర దిగింది?","దక్షిణ ధ్రువం","ఉత్తర ధ్రువం","భూమధ్య రేఖ","పశ్చిమ భాగం"],
-["'భారత క్షిపణి మనిషి' అని ఎవరిని పిలుస్తారు?","ఏ.పి.జె. అబ్దుల్ కలాం","సి.వి. రామన్","హోమీ భాభా","విక్రమ్ సారాభాయ్"],
-["ప్రపంచంలో అతి పెద్ద మహాసముద్రం?","పసిఫిక్","అట్లాంటిక్","హిందూ","ఆర్కిటిక్"],
-["ప్రపంచంలో అతి ఎత్తైన శిఖరం?","ఎవరెస్ట్","కాంచనజంగా","K2","నందాదేవి"],
-["ప్రపంచంలో అతి పొడవైన నది?","నైలు","అమెజాన్","గంగా","మిసిసిపీ"],
-["భారతదేశంలో అతి పొడవైన నది?","గంగా","గోదావరి","యమునా","బ్రహ్మపుత్ర"],
-["అతి పెద్ద ఖండం ఏది?","ఆసియా","ఆఫ్రికా","యూరప్","ఆస్ట్రేలియా"],
-["ప్రపంచంలో అతి పెద్ద వేడి ఎడారి?","సహారా","థార్","గోబీ","కలహారి"],
-["భారతదేశంలో అతి పొడవైన తీరరేఖ ఉన్న రాష్ట్రం?","గుజరాత్","ఆంధ్రప్రదేశ్","తమిళనాడు","కేరళ"],
-["భారతదేశంలో ప్రస్తుతం ఎన్ని రాష్ట్రాలు ఉన్నాయి?","28","29","25","30"],
-["'ఉదయించే సూర్యుని దేశం' అని దేనిని పిలుస్తారు?","జపాన్","చైనా","భారతదేశం","నేపాల్"],
-["జపాన్ కరెన్సీ పేరు?","యెన్","యువాన్","డాలర్","రూపాయి"],
-["ఐక్యరాజ్యసమితి ప్రధాన కార్యాలయం ఎక్కడ ఉంది?","న్యూయార్క్","లండన్","జెనీవా","పారిస్"],
-["తాజ్ మహల్ ఏ నగరంలో ఉంది?","ఆగ్రా","ఢిల్లీ","జైపూర్","లక్నో"],
-["తాజ్ మహల్ కట్టించినది ఎవరు?","షాజహాన్","అక్బర్","బాబర్","ఔరంగజేబు"],
-["చార్మినార్ ఏ నగరంలో ఉంది?","హైదరాబాద్","విజయవాడ","బెంగళూరు","చెన్నై"],
-["గేట్‌వే ఆఫ్ ఇండియా ఏ నగరంలో ఉంది?","ముంబై","ఢిల్లీ","కోల్‌కతా","చెన్నై"],
-["అజంతా గుహలు ఏ రాష్ట్రంలో ఉన్నాయి?","మహారాష్ట్ర","మధ్యప్రదేశ్","కర్ణాటక","గుజరాత్"],
-["'పంజాబ్ కేసరి' అని ఎవరిని పిలుస్తారు?","లాలా లజపతిరాయ్","భగత్ సింగ్","బాలగంగాధర తిలక్","రంజిత్ సింగ్"],
-["'నేతాజీ' అని ఎవరిని పిలుస్తారు?","సుభాష్ చంద్రబోస్","జవహర్‌లాల్ నెహ్రూ","సర్దార్ పటేల్","భగత్ సింగ్"],
-["'ఉక్కు మనిషి' అని ఎవరిని పిలుస్తారు?","సర్దార్ వల్లభాయ్ పటేల్","సుభాష్ చంద్రబోస్","లాల్ బహదూర్ శాస్త్రి","అంబేద్కర్"],
-["దండి యాత్ర (ఉప్పు సత్యాగ్రహం) జరిగిన సంవత్సరం?","1930","1942","1920","1919"],
-["భారతదేశ అత్యున్నత పౌర పురస్కారం?","భారతరత్న","పద్మవిభూషణ్","పద్మశ్రీ","పరమవీర చక్ర"],
-["నోబెల్ బహుమతి పొందిన మొదటి భారతీయుడు?","రవీంద్రనాథ్ ఠాగూర్","సి.వి. రామన్","మదర్ థెరిసా","అమర్త్య సేన్"],
-["నీటి రసాయన ఫార్ములా?","H₂O","CO₂","O₂","NaCl"],
-["మొక్కలు ఆహారం తయారు చేసుకునే ప్రక్రియ?","కిరణజన్య సంయోగక్రియ","శ్వాసక్రియ","బాష్పోత్సేకం","జీర్ణక్రియ"],
-["ఆకులకు ఆకుపచ్చ రంగు ఇచ్చేది?","పత్రహరితం","హిమోగ్లోబిన్","మెలనిన్","కెరోటిన్"],
-["మొక్కలు గాలి నుండి గ్రహించే వాయువు (ఆహార తయారీకి)?","కార్బన్ డయాక్సైడ్","ఆక్సిజన్","నైట్రోజన్","హైడ్రోజన్"],
-["మనం శ్వాసలో ఉపయోగించుకునే వాయువు?","ఆక్సిజన్","కార్బన్ డయాక్సైడ్","నైట్రోజన్","హీలియం"],
-["పెద్దవారి శరీరంలో ఎన్ని ఎముకలు ఉంటాయి?","206","300","106","216"],
-["శరీరమంతా రక్తాన్ని పంప్ చేసే అవయవం?","గుండె","ఊపిరితిత్తులు","కాలేయం","మూత్రపిండాలు"],
-["మానవ శరీరంలో అతి పెద్ద అవయవం?","చర్మం","కాలేయం","గుండె","మెదడు"],
-["విటమిన్ C లోపం వల్ల వచ్చే వ్యాధి?","స్కర్వీ","రికెట్స్","రేచీకటి","బెరిబెరి"],
-["సూర్యరశ్మి వల్ల శరీరంలో తయారయ్యే విటమిన్?","విటమిన్ D","విటమిన్ A","విటమిన్ C","విటమిన్ B"],
-["విటమిన్ A లోపం వల్ల వచ్చేది?","రేచీకటి","స్కర్వీ","రికెట్స్","గాయిటర్"],
-["పాలలో ఉండే చక్కెర పేరు?","లాక్టోజ్","గ్లూకోజ్","సుక్రోజ్","ఫ్రక్టోజ్"],
-["నీరు ఎన్ని డిగ్రీల సెల్సియస్ వద్ద మరుగుతుంది?","100°C","0°C","50°C","200°C"],
-["నీరు ఎన్ని డిగ్రీల సెల్సియస్ వద్ద గడ్డకడుతుంది?","0°C","100°C","10°C","-10°C"],
-["ధ్వని దేనిలో ప్రయాణించలేదు?","శూన్యం","గాలి","నీరు","ఇనుము"],
-["ఇనుము తుప్పు పట్టడానికి కావలసినవి?","గాలి & తేమ","వేడి & కాంతి","ఇసుక & నీరు","కాంతి మాత్రమే"],
-["ఇంద్రధనుస్సులో ఎన్ని రంగులు ఉంటాయి?","7","5","6","9"],
-["గురుత్వాకర్షణ సిద్ధాంతాన్ని చెప్పినది?","ఐజాక్ న్యూటన్","ఐన్‌స్టీన్","గెలీలియో","ఎడిసన్"],
-["టెలిఫోన్ కనిపెట్టినది ఎవరు?","గ్రాహం బెల్","ఎడిసన్","మార్కోనీ","రైట్ సోదరులు"],
-["విద్యుత్ బల్బు కనిపెట్టినది ఎవరు?","థామస్ ఎడిసన్","గ్రాహం బెల్","న్యూటన్","ఫారడే"],
-["విమానం కనిపెట్టినది ఎవరు?","రైట్ సోదరులు","ఎడిసన్","మార్కోనీ","జేమ్స్ వాట్"],
-["కంప్యూటర్ మెదడు అని దేనిని అంటారు?","CPU","మౌస్","మానిటర్","కీబోర్డ్"],
-["కీటకాలకు ఎన్ని కాళ్ళు ఉంటాయి?","6","8","4","10"],
-["సాలీడుకు ఎన్ని కాళ్ళు ఉంటాయి?","8","6","4","10"],
-["'ఎడారి ఓడ' అని ఏ జంతువును అంటారు?","ఒంటె","గుర్రం","ఏనుగు","గాడిద"],
-["ప్రపంచంలో అతి పెద్ద జంతువు?","నీలి తిమింగలం","ఏనుగు","జిరాఫీ","షార్క్"],
-["ఎగరగలిగే క్షీరదం (పాలిచ్చే జంతువు)?","గబ్బిలం","కాకి","పావురం","గద్ద"],
-["అతి ఎత్తైన జంతువు?","జిరాఫీ","ఏనుగు","ఒంటె","గుర్రం"],
-["క్రికెట్ జట్టులో ఎంతమంది ఆటగాళ్ళు ఉంటారు?","11","9","7","15"],
-["ఒలింపిక్ చిహ్నంలో ఎన్ని రింగులు ఉంటాయి?","5","4","6","7"],
-["చదరంగం బోర్డులో ఎన్ని గడులు ఉంటాయి?","64","32","48","100"],
-["లీపు సంవత్సరంలో ఫిబ్రవరికి ఎన్ని రోజులు?","29","28","30","31"],
-["సాధారణ సంవత్సరంలో ఎన్ని రోజులు?","365","366","360","364"],
-["ఒక కిలోమీటరుకు ఎన్ని మీటర్లు?","1000","100","10","10000"],
-["12 × 12 = ?","144","124","132","154"],
-["త్రిభుజంలోని మూడు కోణాల మొత్తం?","180°","90°","360°","270°"],
-["అతి చిన్న ప్రధాన సంఖ్య?","2","1","3","0"],
-["రోమన్ అంకెల్లో 'C' విలువ?","100","50","500","1000"],
-["రోమన్ అంకెల్లో 'L' విలువ?","50","100","10","500"],
-["ఒక డజను అంటే ఎన్ని?","12","10","20","6"],
-["భారత కరెన్సీ పేరు?","రూపాయి","టాకా","డాలర్","పైసా"],
-["అడవికి రాజు అని ఏ జంతువును అంటారు?","సింహం","పులి","ఏనుగు","ఎలుగుబంటి"]
+["భారతదేశ రాజధాని ఏది?", "న్యూఢిల్లీ", "ముంబై", "కోల్‌కతా", "చెన్నై"],
+["ఆంధ్రప్రదేశ్ రాజధాని ఏది?", "అమరావతి", "విశాఖపట్నం", "కర్నూలు", "తిరుపతి"],
+["మన జాతీయ పక్షి ఏది?", "నెమలి", "చిలుక", "పావురం", "హంస"],
+["మన జాతీయ జంతువు ఏది?", "పులి", "సింహం", "ఏనుగు", "జింక"],
+["మన జాతీయ పుష్పం ఏది?", "తామర", "గులాబీ", "మల్లె", "బంతి"],
+["మన జాతీయ ఫలం ఏది?", "మామిడి", "అరటి", "జామ", "ఆపిల్"],
+["మన జాతీయ వృక్షం ఏది?", "మర్రి", "వేప", "రావి", "మామిడి"],
+["మన జాతీయ జలచరం ఏది?", "గంగా డాల్ఫిన్", "తిమింగలం", "మొసలి", "తాబేలు"],
+["'జనగణమన' రచయిత ఎవరు?", "రవీంద్రనాథ్ ఠాగూర్", "బంకించంద్ర ఛటర్జీ", "సరోజినీ నాయుడు", "మహాత్మా గాంధీ"],
+["'వందేమాతరం' రచయిత ఎవరు?", "బంకించంద్ర ఛటర్జీ", "రవీంద్రనాథ్ ఠాగూర్", "సుభాష్ చంద్రబోస్", "భగత్ సింగ్"],
+["భారత జాతిపిత అని ఎవరిని పిలుస్తారు?", "మహాత్మా గాంధీ", "జవహర్‌లాల్ నెహ్రూ", "సర్దార్ పటేల్", "అంబేద్కర్"],
+["భారతదేశ మొదటి ప్రధానమంత్రి ఎవరు?", "జవహర్‌లాల్ నెహ్రూ", "లాల్ బహదూర్ శాస్త్రి", "ఇందిరా గాంధీ", "రాజేంద్ర ప్రసాద్"],
+["భారతదేశ మొదటి రాష్ట్రపతి ఎవరు?", "డా. రాజేంద్ర ప్రసాద్", "డా. ఎస్. రాధాకృష్ణన్", "జాకీర్ హుస్సేన్", "వి.వి. గిరి"],
+["స్వాతంత్ర్య దినోత్సవం ఎప్పుడు?", "ఆగస్టు 15", "జనవరి 26", "అక్టోబర్ 2", "నవంబర్ 14"],
+["గణతంత్ర దినోత్సవం ఎప్పుడు?", "జనవరి 26", "ఆగస్టు 15", "జనవరి 30", "డిసెంబర్ 25"],
+["ఉపాధ్యాయ దినోత్సవం ఎప్పుడు?", "సెప్టెంబర్ 5", "నవంబర్ 14", "అక్టోబర్ 2", "జూన్ 5"],
+["బాలల దినోత్సవం ఎప్పుడు?", "నవంబర్ 14", "సెప్టెంబర్ 5", "జనవరి 26", "ఆగస్టు 29"],
+["తెలుగు భాషా దినోత్సవం ఎప్పుడు?", "ఆగస్టు 29", "నవంబర్ 1", "సెప్టెంబర్ 5", "ఫిబ్రవరి 21"],
+["ప్రపంచ పర్యావరణ దినోత్సవం ఎప్పుడు?", "జూన్ 5", "మార్చి 22", "ఏప్రిల్ 7", "డిసెంబర్ 1"],
+["భారత రాజ్యాంగ పిత ఎవరు?", "డా. బి.ఆర్. అంబేద్కర్", "జవహర్‌లాల్ నెహ్రూ", "మహాత్మా గాంధీ", "సర్దార్ పటేల్"],
+["భారత రాజ్యాంగం అమల్లోకి వచ్చిన సంవత్సరం?", "1950", "1947", "1952", "1949"],
+["జాతీయ పతాకాన్ని రూపొందించినది ఎవరు?", "పింగళి వెంకయ్య", "పొట్టి శ్రీరాములు", "అల్లూరి సీతారామరాజు", "టంగుటూరి ప్రకాశం"],
+["అశోక చక్రంలో ఎన్ని ఆకులు (గీతలు) ఉంటాయి?", "24", "12", "20", "32"],
+["జాతీయ పతాకంలో మధ్యలో ఉండే రంగు?", "తెలుపు", "కాషాయం", "ఆకుపచ్చ", "నీలం"],
+["జాతీయ చిహ్నం కింద రాసి ఉన్న నినాదం?", "సత్యమేవ జయతే", "జై హింద్", "వందేమాతరం", "జై జవాన్ జై కిసాన్"],
+["జాతీయ చిహ్నం (నాలుగు సింహాలు) ఎక్కడి స్తంభం నుండి తీసుకున్నారు?", "సారనాథ్", "సాంచి", "ఢిల్లీ", "అజంతా"],
+["'ఆంధ్ర కేసరి' అని ఎవరిని పిలుస్తారు?", "టంగుటూరి ప్రకాశం పంతులు", "పొట్టి శ్రీరాములు", "కందుకూరి వీరేశలింగం", "గురజాడ అప్పారావు"],
+["ప్రత్యేక ఆంధ్ర రాష్ట్రం కోసం ఆమరణ నిరాహార దీక్ష చేసినది?", "పొట్టి శ్రీరాములు", "టంగుటూరి ప్రకాశం", "పింగళి వెంకయ్య", "నీలం సంజీవరెడ్డి"],
+["ఆంధ్ర రాష్ట్రం ఏర్పడిన సంవత్సరం?", "1953", "1947", "1956", "1960"],
+["'ఆంధ్ర భోజుడు' అని పేరు పొందిన రాజు?", "శ్రీకృష్ణదేవరాయలు", "గౌతమీపుత్ర శాతకర్ణి", "రాజరాజ నరేంద్రుడు", "కాకతీయ రుద్రమదేవి"],
+["తెలుగులో 'ఆదికవి' ఎవరు?", "నన్నయ", "తిక్కన", "ఎర్రన", "పోతన"],
+["'విశ్వదాభిరామ వినుర వేమ' అనే మకుటం ఎవరిది?", "వేమన", "సుమతి శతకకర్త బద్దెన", "పోతన", "త్యాగరాజు"],
+["'కన్యాశుల్కం' నాటక రచయిత?", "గురజాడ అప్పారావు", "కందుకూరి వీరేశలింగం", "శ్రీశ్రీ", "విశ్వనాథ సత్యనారాయణ"],
+["మన్యం (రంప) తిరుగుబాటు నాయకుడు?", "అల్లూరి సీతారామరాజు", "కొమరం భీమ్", "ఉయ్యాలవాడ నరసింహారెడ్డి", "తాంతియా తోపే"],
+["ఆంధ్రప్రదేశ్ రాష్ట్ర పక్షి ఏది?", "రామచిలుక", "నెమలి", "పాలపిట్ట", "కోయిల"],
+["ఆంధ్రప్రదేశ్ రాష్ట్ర వృక్షం ఏది?", "వేప", "మర్రి", "జమ్మి", "కొబ్బరి"],
+["ఆంధ్రప్రదేశ్ రాష్ట్ర జంతువు ఏది?", "కృష్ణ జింక", "పులి", "ఏనుగు", "చిరుత"],
+["ఆంధ్రప్రదేశ్ రాష్ట్ర పుష్పం ఏది?", "మల్లె", "తామర", "గులాబీ", "తంగేడు"],
+["ఆంధ్రప్రదేశ్‌లో అతి పొడవైన నది?", "గోదావరి", "కృష్ణా", "పెన్నా", "తుంగభద్ర"],
+["పోలవరం ప్రాజెక్టు ఏ నదిపై ఉంది?", "గోదావరి", "కృష్ణా", "పెన్నా", "వంశధార"],
+["నాగార్జున సాగర్ ఆనకట్ట ఏ నదిపై ఉంది?", "కృష్ణా", "గోదావరి", "తుంగభద్ర", "పెన్నా"],
+["ఆంధ్రప్రదేశ్‌లో అతి పెద్ద మంచినీటి సరస్సు?", "కొల్లేరు", "పులికాట్", "హుస్సేన్ సాగర్", "చిల్కా"],
+["శ్రీహరికోట (రాకెట్ ప్రయోగ కేంద్రం) ఏ రాష్ట్రంలో ఉంది?", "ఆంధ్రప్రదేశ్", "తమిళనాడు", "కర్ణాటక", "కేరళ"],
+["కూచిపూడి నృత్యం ఏ రాష్ట్రానికి చెందినది?", "ఆంధ్రప్రదేశ్", "తమిళనాడు", "కేరళ", "ఒడిశా"],
+["భరతనాట్యం ఏ రాష్ట్రానికి చెందినది?", "తమిళనాడు", "కేరళ", "ఆంధ్రప్రదేశ్", "కర్ణాటక"],
+["కథకళి నృత్యం ఏ రాష్ట్రానికి చెందినది?", "కేరళ", "తమిళనాడు", "ఒడిశా", "మణిపూర్"],
+["తిరుమల శ్రీవేంకటేశ్వర ఆలయం ఏ కొండలపై ఉంది?", "శేషాచలం", "నల్లమల", "అరకు", "హార్సిలీ హిల్స్"],
+["సౌర కుటుంబంలో అతి పెద్ద గ్రహం?", "బృహస్పతి", "శని", "భూమి", "అంగారకుడు"],
+["'ఎర్ర గ్రహం' అని ఏ గ్రహాన్ని పిలుస్తారు?", "అంగారకుడు", "శుక్రుడు", "బుధుడు", "శని"],
+["సూర్యునికి అతి దగ్గరగా ఉన్న గ్రహం?", "బుధుడు", "శుక్రుడు", "భూమి", "అంగారకుడు"],
+["వలయాలు (రింగులు) స్పష్టంగా కనిపించే గ్రహం?", "శని", "భూమి", "బుధుడు", "అంగారకుడు"],
+["భూమికి ఉన్న సహజ ఉపగ్రహం?", "చంద్రుడు", "సూర్యుడు", "ఆర్యభట్ట", "శుక్రుడు"],
+["భారతదేశ మొదటి కృత్రిమ ఉపగ్రహం?", "ఆర్యభట్ట", "భాస్కర", "రోహిణి", "ఇన్సాట్"],
+["చంద్రుడిపై మొదట కాలుమోపిన వ్యక్తి?", "నీల్ ఆర్మ్‌స్ట్రాంగ్", "యూరి గగారిన్", "రాకేశ్ శర్మ", "కల్పనా చావ్లా"],
+["అంతరిక్షంలోకి వెళ్ళిన మొదటి భారతీయుడు?", "రాకేశ్ శర్మ", "కల్పనా చావ్లా", "అబ్దుల్ కలాం", "విక్రమ్ సారాభాయ్"],
+["చంద్రయాన్-3 చంద్రుని ఏ ధ్రువం దగ్గర దిగింది?", "దక్షిణ ధ్రువం", "ఉత్తర ధ్రువం", "భూమధ్య రేఖ", "పశ్చిమ భాగం"],
+["'భారత క్షిపణి మనిషి' అని ఎవరిని పిలుస్తారు?", "ఏ.పి.జె. అబ్దుల్ కలాం", "సి.వి. రామన్", "హోమీ భాభా", "విక్రమ్ సారాభాయ్"],
+["ప్రపంచంలో అతి పెద్ద మహాసముద్రం?", "పసిఫిక్", "అట్లాంటిక్", "హిందూ", "ఆర్కిటిక్"],
+["ప్రపంచంలో అతి ఎత్తైన శిఖరం?", "ఎవరెస్ట్", "కాంచనజంగా", "K2", "నందాదేవి"],
+["ప్రపంచంలో అతి పొడవైన నది?", "నైలు", "అమెజాన్", "గంగా", "మిసిసిపీ"],
+["భారతదేశంలో అతి పొడవైన నది?", "గంగా", "గోదావరి", "యమునా", "బ్రహ్మపుత్ర"],
+["అతి పెద్ద ఖండం ఏది?", "ఆసియా", "ఆఫ్రికా", "యూరప్", "ఆస్ట్రేలియా"],
+["ప్రపంచంలో అతి పెద్ద వేడి ఎడారి?", "సహారా", "థార్", "గోబీ", "కలహారి"],
+["భారతదేశంలో అతి పొడవైన తీరరేఖ ఉన్న రాష్ట్రం?", "గుజరాత్", "ఆంధ్రప్రదేశ్", "తమిళనాడు", "కేరళ"],
+["భారతదేశంలో ప్రస్తుతం ఎన్ని రాష్ట్రాలు ఉన్నాయి?", "28", "29", "25", "30"],
+["'ఉదయించే సూర్యుని దేశం' అని దేనిని పిలుస్తారు?", "జపాన్", "చైనా", "భారతదేశం", "నేపాల్"],
+["జపాన్ కరెన్సీ పేరు?", "యెన్", "యువాన్", "డాలర్", "రూపాయి"],
+["ఐక్యరాజ్యసమితి ప్రధాన కార్యాలయం ఎక్కడ ఉంది?", "న్యూయార్క్", "లండన్", "జెనీవా", "పారిస్"],
+["తాజ్ మహల్ ఏ నగరంలో ఉంది?", "ఆగ్రా", "ఢిల్లీ", "జైపూర్", "లక్నో"],
+["తాజ్ మహల్ కట్టించినది ఎవరు?", "షాజహాన్", "అక్బర్", "బాబర్", "ఔరంగజేబు"],
+["చార్మినార్ ఏ నగరంలో ఉంది?", "హైదరాబాద్", "విజయవాడ", "బెంగళూరు", "చెన్నై"],
+["గేట్‌వే ఆఫ్ ఇండియా ఏ నగరంలో ఉంది?", "ముంబై", "ఢిల్లీ", "కోల్‌కతా", "చెన్నై"],
+["అజంతా గుహలు ఏ రాష్ట్రంలో ఉన్నాయి?", "మహారాష్ట్ర", "మధ్యప్రదేశ్", "కర్ణాటక", "గుజరాత్"],
+["'పంజాబ్ కేసరి' అని ఎవరిని పిలుస్తారు?", "లాలా లజపతిరాయ్", "భగత్ సింగ్", "బాలగంగాధర తిలక్", "రంజిత్ సింగ్"],
+["'నేతాజీ' అని ఎవరిని పిలుస్తారు?", "సుభాష్ చంద్రబోస్", "జవహర్‌లాల్ నెహ్రూ", "సర్దార్ పటేల్", "భగత్ సింగ్"],
+["'ఉక్కు మనిషి' అని ఎవరిని పిలుస్తారు?", "సర్దార్ వల్లభాయ్ పటేల్", "సుభాష్ చంద్రబోస్", "లాల్ బహదూర్ శాస్త్రి", "అంబేద్కర్"],
+["దండి యాత్ర (ఉప్పు సత్యాగ్రహం) జరిగిన సంవత్సరం?", "1930", "1942", "1920", "1919"],
+["భారతదేశ అత్యున్నత పౌర పురస్కారం?", "భారతరత్న", "పద్మవిభూషణ్", "పద్మశ్రీ", "పరమవీర చక్ర"],
+["నోబెల్ బహుమతి పొందిన మొదటి భారతీయుడు?", "రవీంద్రనాథ్ ఠాగూర్", "సి.వి. రామన్", "మదర్ థెరిసా", "అమర్త్య సేన్"],
+["నీటి రసాయన ఫార్ములా?", "H₂O", "CO₂", "O₂", "NaCl"],
+["మొక్కలు ఆహారం తయారు చేసుకునే ప్రక్రియ?", "కిరణజన్య సంయోగక్రియ", "శ్వాసక్రియ", "బాష్పోత్సేకం", "జీర్ణక్రియ"],
+["ఆకులకు ఆకుపచ్చ రంగు ఇచ్చేది?", "పత్రహరితం", "హిమోగ్లోబిన్", "మెలనిన్", "కెరోటిన్"],
+["మొక్కలు గాలి నుండి గ్రహించే వాయువు (ఆహార తయారీకి)?", "కార్బన్ డయాక్సైడ్", "ఆక్సిజన్", "నైట్రోజన్", "హైడ్రోజన్"],
+["మనం శ్వాసలో ఉపయోగించుకునే వాయువు?", "ఆక్సిజన్", "కార్బన్ డయాక్సైడ్", "నైట్రోజన్", "హీలియం"],
+["పెద్దవారి శరీరంలో ఎన్ని ఎముకలు ఉంటాయి?", "206", "300", "106", "216"],
+["శరీరమంతా రక్తాన్ని పంప్ చేసే అవయవం?", "గుండె", "ఊపిరితిత్తులు", "కాలేయం", "మూత్రపిండాలు"],
+["మానవ శరీరంలో అతి పెద్ద అవయవం?", "చర్మం", "కాలేయం", "గుండె", "మెదడు"],
+["విటమిన్ C లోపం వల్ల వచ్చే వ్యాధి?", "స్కర్వీ", "రికెట్స్", "రేచీకటి", "బెరిబెరి"],
+["సూర్యరశ్మి వల్ల శరీరంలో తయారయ్యే విటమిన్?", "విటమిన్ D", "విటమిన్ A", "విటమిన్ C", "విటమిన్ B"],
+["విటమిన్ A లోపం వల్ల వచ్చేది?", "రేచీకటి", "స్కర్వీ", "రికెట్స్", "గాయిటర్"],
+["పాలలో ఉండే చక్కెర పేరు?", "లాక్టోజ్", "గ్లూకోజ్", "సుక్రోజ్", "ఫ్రక్టోజ్"],
+["నీరు ఎన్ని డిగ్రీల సెల్సియస్ వద్ద మరుగుతుంది?", "100°C", "0°C", "50°C", "200°C"],
+["నీరు ఎన్ని డిగ్రీల సెల్సియస్ వద్ద గడ్డకడుతుంది?", "0°C", "100°C", "10°C", "-10°C"],
+["ధ్వని దేనిలో ప్రయాణించలేదు?", "శూన్యం", "గాలి", "నీరు", "ఇనుము"],
+["ఇనుము తుప్పు పట్టడానికి కావలసినవి?", "గాలి & తేమ", "వేడి & కాంతి", "ఇసుక & నీరు", "కాంతి మాత్రమే"],
+["ఇంద్రధనుస్సులో ఎన్ని రంగులు ఉంటాయి?", "7", "5", "6", "9"],
+["గురుత్వాకర్షణ సిద్ధాంతాన్ని చెప్పినది?", "ఐజాక్ న్యూటన్", "ఐన్‌స్టీన్", "గెలీలియో", "ఎడిసన్"],
+["టెలిఫోన్ కనిపెట్టినది ఎవరు?", "గ్రాహం బెల్", "ఎడిసన్", "మార్కోనీ", "రైట్ సోదరులు"],
+["విద్యుత్ బల్బు కనిపెట్టినది ఎవరు?", "థామస్ ఎడిసన్", "గ్రాహం బెల్", "న్యూటన్", "ఫారడే"],
+["విమానం కనిపెట్టినది ఎవరు?", "రైట్ సోదరులు", "ఎడిసన్", "మార్కోనీ", "జేమ్స్ వాట్"],
+["కంప్యూటర్ మెదడు అని దేనిని అంటారు?", "CPU", "మౌస్", "మానిటర్", "కీబోర్డ్"],
+["కీటకాలకు ఎన్ని కాళ్ళు ఉంటాయి?", "6", "8", "4", "10"],
+["సాలీడుకు ఎన్ని కాళ్ళు ఉంటాయి?", "8", "6", "4", "10"],
+["'ఎడారి ఓడ' అని ఏ జంతువును అంటారు?", "ఒంటె", "గుర్రం", "ఏనుగు", "గాడిద"],
+["ప్రపంచంలో అతి పెద్ద జంతువు?", "నీలి తిమింగలం", "ఏనుగు", "జిరాఫీ", "షార్క్"],
+["ఎగరగలిగే క్షీరదం (పాలిచ్చే జంతువు)?", "గబ్బిలం", "కాకి", "పావురం", "గద్ద"],
+["అతి ఎత్తైన జంతువు?", "జిరాఫీ", "ఏనుగు", "ఒంటె", "గుర్రం"],
+["క్రికెట్ జట్టులో ఎంతమంది ఆటగాళ్ళు ఉంటారు?", "11", "9", "7", "15"],
+["ఒలింపిక్ చిహ్నంలో ఎన్ని రింగులు ఉంటాయి?", "5", "4", "6", "7"],
+["చదరంగం బోర్డులో ఎన్ని గడులు ఉంటాయి?", "64", "32", "48", "100"],
+["లీపు సంవత్సరంలో ఫిబ్రవరికి ఎన్ని రోజులు?", "29", "28", "30", "31"],
+["త్రిభుజంలోని మూడు కోణాల మొత్తం?", "180°", "90°", "360°", "270°"],
+["అతి చిన్న ప్రధాన సంఖ్య?", "2", "1", "3", "0"],
+["రోమన్ అంకెల్లో 'C' విలువ?", "100", "50", "500", "1000"],
+["రోమన్ అంకెల్లో 'L' విలువ?", "50", "100", "10", "500"],
+["భారతదేశం మొత్తంలో దక్షిణ చివరి బిందువు ఏది?", "ఇందిరా పాయింట్", "కన్యాకుమారి", "రామేశ్వరం", "ధనుష్కోటి"],
+["కర్కాటక రేఖ భారతదేశంలో ఎన్ని రాష్ట్రాల గుండా వెళుతుంది?", "8", "6", "7", "9"],
+["భారత ప్రామాణిక కాలమానం (IST) ఏ రేఖాంశం ఆధారంగా ఉంటుంది?", "82½° తూర్పు", "80° తూర్పు", "85° తూర్పు", "90° తూర్పు"],
+["భారత ప్రామాణిక రేఖాంశం ఏ పట్టణం దగ్గర నుంచి వెళుతుంది?", "మీర్జాపూర్", "వారణాసి", "నాగ్‌పూర్", "భోపాల్"],
+["విస్తీర్ణంలో భారతదేశంలో అతి పెద్ద రాష్ట్రం?", "రాజస్థాన్", "మధ్యప్రదేశ్", "మహారాష్ట్ర", "ఉత్తరప్రదేశ్"],
+["జనాభాలో భారతదేశంలో అతి పెద్ద రాష్ట్రం?", "ఉత్తరప్రదేశ్", "మహారాష్ట్ర", "బీహార్", "పశ్చిమ బెంగాల్"],
+["విస్తీర్ణంలో భారతదేశంలో అతి చిన్న రాష్ట్రం?", "గోవా", "సిక్కిం", "త్రిపుర", "మణిపూర్"],
+["దక్షిణ భారతదేశంలో అతి ఎత్తైన శిఖరం?", "ఆనైముడి", "దొడ్డబెట్ట", "మహేంద్రగిరి", "అరోయకొండ"],
+["భారతదేశంలో అతి పొడవైన ఆనకట్ట?", "హీరాకుడ్", "భాక్రా", "సర్దార్ సరోవర్", "నాగార్జున సాగర్"],
+["భారతదేశంలో అతి ఎత్తైన ఆనకట్ట?", "తెహ్రీ", "భాక్రా", "హీరాకుడ్", "ఇడుక్కి"],
+["భాక్రా నంగల్ ఆనకట్ట ఏ నదిపై ఉంది?", "సట్లెజ్", "బియాస్", "రావి", "చీనాబ్"],
+["హీరాకుడ్ ఆనకట్ట ఏ నదిపై ఉంది?", "మహానది", "గోదావరి", "దామోదర్", "సోన్"],
+["'బెంగాల్ దుఃఖదాయిని' అని ఏ నదిని పిలుస్తారు?", "దామోదర్", "హుగ్లీ", "కోసి", "మహానది"],
+["'బీహార్ దుఃఖదాయిని' అని ఏ నదిని పిలుస్తారు?", "కోసి", "గండక్", "సోన్", "దామోదర్"],
+["'దక్షిణ గంగ' అని ఏ నదిని పిలుస్తారు?", "గోదావరి", "కృష్ణా", "కావేరి", "పెన్నా"],
+["పశ్చిమ దిశగా ప్రవహించి అరేబియా సముద్రంలో కలిసే నది?", "నర్మద", "గోదావరి", "కృష్ణా", "మహానది"],
+["ప్రపంచంలో అతి పెద్ద నదీ ద్వీపం 'మజులి' ఏ నదిలో ఉంది?", "బ్రహ్మపుత్ర", "గంగా", "గోదావరి", "సింధు"],
+["భారతదేశంలో అతి పెద్ద మంచినీటి సరస్సు?", "వులర్", "దాల్", "లోక్‌తక్", "కొల్లేరు"],
+["భారతదేశంలో అతి పెద్ద ఉప్పునీటి లగూన్ (సరస్సు)?", "చిల్కా", "పులికాట్", "వెంబనాడ్", "సాంభార్"],
+["తేలియాడే దీవులు (ఫుమ్డీలు) ఉన్న లోక్‌తక్ సరస్సు ఏ రాష్ట్రంలో ఉంది?", "మణిపూర్", "అస్సాం", "మేఘాలయ", "నాగాలాండ్"],
+["ప్రపంచంలో అత్యధిక వర్షపాతం నమోదయ్యే ప్రాంతం?", "మాసిన్‌రామ్", "చిరపుంజి", "మున్నార్", "దార్జిలింగ్"],
+["థార్ ఎడారిలో ఎక్కువ భాగం ఏ రాష్ట్రంలో ఉంది?", "రాజస్థాన్", "గుజరాత్", "హర్యానా", "పంజాబ్"],
+["సుందర్‌బన్స్ అడవులు దేనికి ప్రసిద్ధి?", "రాయల్ బెంగాల్ పులులు", "ఆసియా సింహాలు", "ఒంటికొమ్ము ఖడ్గమృగాలు", "అడవి గాడిదలు"],
+["గిర్ జాతీయ ఉద్యానవనం దేనికి ప్రసిద్ధి?", "ఆసియా సింహాలు", "పులులు", "ఖడ్గమృగాలు", "ఏనుగులు"],
+["కజిరంగా జాతీయ ఉద్యానవనం దేనికి ప్రసిద్ధి?", "ఒంటికొమ్ము ఖడ్గమృగం", "సింహం", "కృష్ణ జింక", "మంచు చిరుత"],
+["భారతదేశంలో మొదటి జాతీయ ఉద్యానవనం?", "జిమ్ కార్బెట్", "కజిరంగా", "గిర్", "బందీపూర్"],
+["పోర్ట్ బ్లెయిర్‌కు 2024లో పెట్టిన కొత్త పేరు?", "శ్రీ విజయపురం", "స్వరాజ్ ద్వీప్", "షహీద్ ద్వీప్", "నేతాజీ నగర్"],
+["లక్షద్వీప్ దీవులు ఏ సముద్రంలో ఉన్నాయి?", "అరేబియా సముద్రం", "బంగాళాఖాతం", "అండమాన్ సముద్రం", "ఎర్ర సముద్రం"],
+["భారత్ – శ్రీలంకలను వేరు చేసే జలసంధి?", "పాక్ జలసంధి", "మలక్కా జలసంధి", "బేరింగ్ జలసంధి", "జిబ్రాల్టర్ జలసంధి"],
+["భారత్ – చైనా మధ్య సరిహద్దు రేఖ?", "మెక్‌మోహన్ రేఖ", "డ్యూరాండ్ రేఖ", "రాడ్‌క్లిఫ్ రేఖ", "38వ సమాంతర రేఖ"],
+["భారత్ – పాకిస్తాన్ మధ్య సరిహద్దు రేఖ?", "రాడ్‌క్లిఫ్ రేఖ", "మెక్‌మోహన్ రేఖ", "డ్యూరాండ్ రేఖ", "మాజినో రేఖ"],
+["భారతదేశంతో అత్యంత పొడవైన భూ సరిహద్దు ఉన్న దేశం?", "బంగ్లాదేశ్", "చైనా", "పాకిస్తాన్", "నేపాల్"],
+["నల్లరేగడి నేలలు ఏ పంటకు ఎక్కువ అనుకూలం?", "పత్తి", "తేయాకు", "గోధుమ", "జనుము"],
+["భారతదేశంలో అత్యధికంగా తేయాకు పండించే రాష్ట్రం?", "అస్సాం", "కేరళ", "పశ్చిమ బెంగాల్", "తమిళనాడు"],
+["భారతదేశంలో అత్యధికంగా కాఫీ పండించే రాష్ట్రం?", "కర్ణాటక", "కేరళ", "తమిళనాడు", "ఆంధ్రప్రదేశ్"],
+["'భారతదేశ సుగంధ ద్రవ్యాల తోట' అని ఏ రాష్ట్రాన్ని అంటారు?", "కేరళ", "కర్ణాటక", "అస్సాం", "గోవా"],
+["'భారతదేశ మాంచెస్టర్' అని ఏ నగరాన్ని పిలుస్తారు?", "అహ్మదాబాద్", "ముంబై", "కోయంబత్తూర్", "సూరత్"],
+["'పింక్ సిటీ' అని ఏ నగరాన్ని పిలుస్తారు?", "జైపూర్", "జోధ్‌పూర్", "ఉదయ్‌పూర్", "ఆగ్రా"],
+["'భారతదేశ సిలికాన్ వ్యాలీ' అని ఏ నగరాన్ని పిలుస్తారు?", "బెంగళూరు", "హైదరాబాద్", "పుణె", "చెన్నై"],
+["ఖేత్రి గనులు (రాజస్థాన్) దేనికి ప్రసిద్ధి?", "రాగి", "బంగారం", "ఇనుము", "బొగ్గు"],
+["కోలార్ గనులు (కర్ణాటక) దేనికి ప్రసిద్ధి?", "బంగారం", "రాగి", "మైకా", "బొగ్గు"],
+["భారతదేశంలో మొదటి అణు విద్యుత్ కేంద్రం?", "తారాపూర్", "కల్పాక్కం", "కూడంకుళం", "నరోరా"],
+["జోగ్ జలపాతం ఏ నదిపై ఉంది?", "శరావతి", "కావేరి", "తుంగ", "కృష్ణా"],
+["నర్మదా నది జన్మస్థానం?", "అమర్‌కంటక్", "త్రయంబకేశ్వర్", "మహాబలేశ్వర్", "గంగోత్రి"],
+["గోదావరి నది జన్మస్థానం?", "త్రయంబకేశ్వర్ (నాసిక్)", "మహాబలేశ్వర్", "అమర్‌కంటక్", "తలకావేరి"],
+["కృష్ణా నది జన్మస్థానం?", "మహాబలేశ్వర్", "త్రయంబకేశ్వర్", "అమర్‌కంటక్", "తలకావేరి"],
+["కావేరి నది జన్మస్థానం?", "తలకావేరి", "మహాబలేశ్వర్", "అమర్‌కంటక్", "నంది కొండలు"],
+["గంగా నది ఏ హిమానీనదం నుంచి పుడుతుంది?", "గంగోత్రి", "యమునోత్రి", "సియాచిన్", "జేము"],
+["భారతదేశంలో అతి పొడవైన జాతీయ రహదారి?", "NH 44", "NH 16", "NH 48", "NH 27"],
+["భారతదేశంలో ప్రస్తుతం ఎన్ని కేంద్రపాలిత ప్రాంతాలు ఉన్నాయి?", "8", "7", "9", "6"],
+["'ఏడుగురు సోదరీమణులు' (Seven Sisters) అని పిలిచే రాష్ట్రాలు ఏ ప్రాంతంలో ఉన్నాయి?", "ఈశాన్య భారతం", "దక్షిణ భారతం", "పశ్చిమ భారతం", "మధ్య భారతం"],
+["భారతదేశంలో అతి పొడవైన హిమానీనదం?", "సియాచిన్", "గంగోత్రి", "జేము", "యమునోత్రి"],
+["పశ్చిమ కనుమలు, తూర్పు కనుమలు కలిసే కొండలు?", "నీలగిరి కొండలు", "సాత్పురా", "వింధ్య", "ఆరావళి"],
+["భారతదేశంలో అతి ప్రాచీన పర్వత శ్రేణి?", "ఆరావళి", "హిమాలయాలు", "సాత్పురా", "పశ్చిమ కనుమలు"],
+["భారతదేశంలో అతి పెద్ద ఓడరేవు (సహజ) ఏది?", "ముంబై", "చెన్నై", "కోల్‌కతా", "కాండ్లా"],
+["విస్తీర్ణంలో ప్రపంచంలో అతి పెద్ద దేశం?", "రష్యా", "కెనడా", "చైనా", "అమెరికా"],
+["ప్రపంచంలో అతి చిన్న దేశం?", "వాటికన్ సిటీ", "మొనాకో", "మాల్దీవులు", "సాన్ మారినో"],
+["జనాభాలో ప్రస్తుతం ప్రపంచంలో అతి పెద్ద దేశం?", "భారతదేశం", "చైనా", "అమెరికా", "ఇండోనేషియా"],
+["ప్రపంచంలో అతి పెద్ద ద్వీపం?", "గ్రీన్‌లాండ్", "న్యూ గినియా", "బోర్నియో", "మడగాస్కర్"],
+["మహాసముద్రాల్లో అతి లోతైన ప్రదేశం?", "మేరియానా ట్రెంచ్", "జావా ట్రెంచ్", "ప్యూర్టోరికో ట్రెంచ్", "టోంగా ట్రెంచ్"],
+["వైశాల్యంలో ప్రపంచంలో అతి పెద్ద మంచినీటి సరస్సు?", "సుపీరియర్ సరస్సు", "బైకాల్ సరస్సు", "విక్టోరియా సరస్సు", "కాస్పియన్ సముద్రం"],
+["ప్రపంచంలో అతి లోతైన సరస్సు?", "బైకాల్", "సుపీరియర్", "టాంగనికా", "విక్టోరియా"],
+["ప్రపంచంలో అతి ఎత్తైన జలపాతం?", "ఏంజెల్ జలపాతం", "నయాగరా", "విక్టోరియా", "ఇగ్వాజు"],
+["'చీకటి ఖండం' అని ఏ ఖండాన్ని పిలుస్తారు?", "ఆఫ్రికా", "దక్షిణ అమెరికా", "ఆసియా", "అంటార్కిటికా"],
+["ప్రపంచంలో అతి చిన్న ఖండం?", "ఆస్ట్రేలియా", "యూరప్", "అంటార్కిటికా", "దక్షిణ అమెరికా"],
+["భూమధ్యరేఖను రెండుసార్లు దాటే నది?", "కాంగో", "నైలు", "అమెజాన్", "నైజర్"],
+["ప్రపంచంలో అతి పెద్ద ఉష్ణమండల వర్షారణ్యం?", "అమెజాన్", "కాంగో", "సుందర్‌బన్స్", "బోర్నియో"],
+["'ప్రపంచపు పైకప్పు' అని దేనిని పిలుస్తారు?", "పామీర్ పీఠభూమి", "దక్కన్ పీఠభూమి", "మాల్వా పీఠభూమి", "ఛోటానాగ్‌పూర్ పీఠభూమి"],
+["'అర్ధరాత్రి సూర్యుని దేశం' అని ఏ దేశాన్ని పిలుస్తారు?", "నార్వే", "జపాన్", "ఫిన్లాండ్", "కెనడా"],
+["'వేయి సరస్సుల దేశం' అని ఏ దేశాన్ని పిలుస్తారు?", "ఫిన్లాండ్", "నార్వే", "స్వీడన్", "కెనడా"],
+["సూయెజ్ కాలువ ఏ రెండు సముద్రాలను కలుపుతుంది?", "మధ్యధరా – ఎర్ర సముద్రం", "అట్లాంటిక్ – పసిఫిక్", "నల్ల – కాస్పియన్", "అరేబియా – ఎర్ర సముద్రం"],
+["పనామా కాలువ ఏ రెండు మహాసముద్రాలను కలుపుతుంది?", "అట్లాంటిక్ – పసిఫిక్", "హిందూ – పసిఫిక్", "అట్లాంటిక్ – హిందూ", "ఆర్కిటిక్ – అట్లాంటిక్"],
+["ప్రపంచంలో అతి పొడి ఎడారి?", "అటకామా", "సహారా", "థార్", "గోబీ"],
+["ప్రపంచంలో అతి పొడవైన పర్వత శ్రేణి?", "ఆండీస్", "హిమాలయాలు", "రాకీ పర్వతాలు", "ఆల్ప్స్"],
+["కిలిమంజారో పర్వతం ఏ దేశంలో ఉంది?", "టాంజానియా", "కెన్యా", "ఉగాండా", "ఇథియోపియా"],
+["ఆస్ట్రేలియా రాజధాని?", "కాన్‌బెర్రా", "సిడ్నీ", "మెల్బోర్న్", "పెర్త్"],
+["కెనడా రాజధాని?", "ఒట్టావా", "టొరంటో", "వాంకోవర్", "మాంట్రియల్"],
+["బ్రెజిల్ రాజధాని?", "బ్రసీలియా", "రియో డి జెనీరో", "సావో పాలో", "బ్యూనస్ ఎయిర్స్"],
+["నేపాల్ రాజధాని?", "ఖాట్మండు", "థింపూ", "ఢాకా", "కొలంబో"],
+["భూటాన్ కరెన్సీ పేరు?", "న్గుల్ట్రమ్", "రూపాయి", "టాకా", "కీప్"],
+["బంగ్లాదేశ్ కరెన్సీ పేరు?", "టాకా", "రూపాయి", "న్గుల్ట్రమ్", "యువాన్"],
+["ప్రపంచంలో అతి పెద్ద అఖాతం (బే)?", "బంగాళాఖాతం", "మెక్సికో అఖాతం", "హడ్సన్ బే", "పర్షియన్ గల్ఫ్"],
+["అంతర్జాతీయ దినరేఖ సుమారు ఏ రేఖాంశం వెంట ఉంటుంది?", "180°", "0°", "90°", "82½°"],
+["గ్రీనిచ్ (ప్రధాన) రేఖాంశం విలువ?", "0°", "180°", "90°", "23½°"],
+["కర్కాటక రేఖ అక్షాంశం?", "23½° ఉత్తరం", "23½° దక్షిణం", "66½° ఉత్తరం", "0°"],
+["భూమి సూర్యుని చుట్టూ ఒకసారి తిరగడానికి పట్టే సమయం?", "సుమారు 365¼ రోజులు", "24 గంటలు", "30 రోజులు", "27 రోజులు"],
+["పగలు, రాత్రి ఏర్పడటానికి కారణం?", "భూమి తన చుట్టూ తాను తిరగడం (భ్రమణం)", "భూమి సూర్యుని చుట్టూ తిరగడం", "చంద్రుడి కదలిక", "గాలులు"],
+["వాతావరణంలో అత్యధిక శాతం ఉన్న వాయువు?", "నైట్రోజన్", "ఆక్సిజన్", "కార్బన్ డయాక్సైడ్", "ఆర్గాన్"],
+["ఓజోన్ పొర వాతావరణంలోని ఏ ఆవరణంలో ఉంటుంది?", "స్ట్రాటో ఆవరణం", "ట్రోపో ఆవరణం", "మీసో ఆవరణం", "థర్మో ఆవరణం"],
+["'పసిఫిక్ అగ్నివలయం' దేనికి ప్రసిద్ధి?", "అగ్నిపర్వతాలు, భూకంపాలు", "ఎడారులు", "హిమానీనదాలు", "వర్షారణ్యాలు"],
+["ప్రపంచంలో అతి పెద్ద పగడపు దిబ్బ 'గ్రేట్ బారియర్ రీఫ్' ఎక్కడ ఉంది?", "ఆస్ట్రేలియా", "మాల్దీవులు", "ఇండోనేషియా", "ఫిలిప్పీన్స్"],
+["భూకంప తీవ్రతను కొలిచే స్కేలు?", "రిక్టర్ స్కేలు", "బ్యూఫోర్ట్ స్కేలు", "కెల్విన్ స్కేలు", "డెసిబెల్ స్కేలు"],
+["'తెల్ల ఏనుగుల దేశం' అని ఏ దేశాన్ని పిలుస్తారు?", "థాయిలాండ్", "శ్రీలంక", "మయన్మార్", "భారతదేశం"],
+["పిరమిడ్‌లు ఏ దేశంలో ఉన్నాయి?", "ఈజిప్ట్", "ఇరాక్", "గ్రీస్", "మెక్సికో"],
+["ఎవరెస్ట్ శిఖరం ఏ రెండు దేశాల సరిహద్దులో ఉంది?", "నేపాల్ – చైనా", "భారత్ – నేపాల్", "భారత్ – చైనా", "భూటాన్ – చైనా"],
+["'కంగారూల దేశం' అని ఏ దేశాన్ని పిలుస్తారు?", "ఆస్ట్రేలియా", "న్యూజిలాండ్", "దక్షిణాఫ్రికా", "బ్రెజిల్"],
+["గ్రేట్ వాల్ (మహా కుడ్యం) ఏ దేశంలో ఉంది?", "చైనా", "జపాన్", "మంగోలియా", "కొరియా"],
+["ఐఫిల్ టవర్ ఏ నగరంలో ఉంది?", "పారిస్", "లండన్", "రోమ్", "బెర్లిన్"],
+["స్టాచ్యూ ఆఫ్ లిబర్టీ ఏ నగరంలో ఉంది?", "న్యూయార్క్", "వాషింగ్టన్", "చికాగో", "లాస్ ఏంజెలెస్"],
+["అమెజాన్ నది ఏ మహాసముద్రంలో కలుస్తుంది?", "అట్లాంటిక్", "పసిఫిక్", "హిందూ", "ఆర్కిటిక్"],
+["ఆసియా, యూరప్ ఖండాలను వేరు చేసే పర్వతాలు?", "ఉరల్ పర్వతాలు", "ఆల్ప్స్", "ఆండీస్", "అట్లాస్"],
+["ప్రపంచంలో అతి పెద్ద సముద్రం (ఉప్పునీటి సరస్సు) 'కాస్పియన్' ఏ ఖండాల మధ్య ఉంది?", "ఆసియా – యూరప్", "ఆఫ్రికా – ఆసియా", "యూరప్ – ఆఫ్రికా", "ఉత్తర – దక్షిణ అమెరికా"],
+["చంద్రుడు భూమి చుట్టూ ఒకసారి తిరగడానికి సుమారు ఎన్ని రోజులు పడుతుంది?", "27 రోజులు", "15 రోజులు", "7 రోజులు", "365 రోజులు"],
+["సింధు నాగరికతలో మొదట తవ్వకాలు జరిపిన ప్రదేశం?", "హరప్పా", "మొహెంజొదారో", "లోథాల్", "ధోలవీర"],
+["'గొప్ప స్నానవాటిక' (Great Bath) ఏ సింధు నగరంలో బయటపడింది?", "మొహెంజొదారో", "హరప్పా", "లోథాల్", "కాళీబంగన్"],
+["సింధు ప్రజల ఓడరేవు (డాక్‌యార్డ్) ఉన్న నగరం?", "లోథాల్", "హరప్పా", "రోపార్", "బనావళి"],
+["వేదాలు మొత్తం ఎన్ని?", "4", "3", "6", "18"],
+["అతి ప్రాచీన వేదం ఏది?", "ఋగ్వేదం", "సామవేదం", "యజుర్వేదం", "అథర్వణ వేదం"],
+["గౌతమ బుద్ధుడు జ్ఞానోదయం పొందిన ప్రదేశం?", "బుద్ధగయ", "సారనాథ్", "కుశీనగర్", "లుంబిని"],
+["బుద్ధుడు మొదటి ప్రబోధం (ధర్మచక్ర ప్రవర్తనం) చేసిన ప్రదేశం?", "సారనాథ్", "బుద్ధగయ", "కుశీనగర్", "వైశాలి"],
+["గౌతమ బుద్ధుడి జన్మస్థలం?", "లుంబిని", "కపిలవస్తు", "సారనాథ్", "పాటలీపుత్ర"],
+["జైనమతం 24వ తీర్థంకరుడు ఎవరు?", "వర్ధమాన మహావీరుడు", "ఋషభనాథుడు", "పార్శ్వనాథుడు", "నేమినాథుడు"],
+["మౌర్య సామ్రాజ్య స్థాపకుడు?", "చంద్రగుప్త మౌర్యుడు", "అశోకుడు", "బిందుసారుడు", "బింబిసారుడు"],
+["'అర్థశాస్త్రం' గ్రంథ రచయిత?", "కౌటిల్యుడు (చాణక్యుడు)", "కాళిదాసు", "బాణభట్టు", "మెగస్తనీస్"],
+["కళింగ యుద్ధం తర్వాత బౌద్ధమతం స్వీకరించిన రాజు?", "అశోకుడు", "చంద్రగుప్త మౌర్యుడు", "కనిష్కుడు", "హర్షవర్ధనుడు"],
+["మెగస్తనీస్ రాసిన గ్రంథం?", "ఇండికా", "అర్థశాస్త్రం", "హర్షచరిత్ర", "రాజతరంగిణి"],
+["భారతదేశ చరిత్రలో 'స్వర్ణయుగం' అని ఎవరి కాలాన్ని అంటారు?", "గుప్తులు", "మౌర్యులు", "మొఘలులు", "చోళులు"],
+["'భారత నెపోలియన్' అని ఎవరిని పిలుస్తారు?", "సముద్రగుప్తుడు", "అశోకుడు", "అక్బర్", "చంద్రగుప్త మౌర్యుడు"],
+["మహాకవి కాళిదాసు ఎవరి ఆస్థానంలో ఉన్నాడు?", "రెండవ చంద్రగుప్తుడు (విక్రమాదిత్యుడు)", "అశోకుడు", "హర్షవర్ధనుడు", "కనిష్కుడు"],
+["హర్షవర్ధనుడి కాలంలో భారత్‌కు వచ్చిన చైనా యాత్రికుడు?", "హ్యూయన్ త్సాంగ్", "ఫాహియాన్", "ఇత్సింగ్", "ఇబన్ బటూటా"],
+["ఢిల్లీ సుల్తానుల్లో మొదటి వంశం?", "బానిస వంశం", "ఖిల్జీ వంశం", "తుగ్లక్ వంశం", "లోడీ వంశం"],
+["కుతుబ్ మినార్ నిర్మాణం ప్రారంభించినది ఎవరు?", "కుతుబుద్దీన్ ఐబక్", "ఇల్టుట్మిష్", "అల్లావుద్దీన్ ఖిల్జీ", "బాల్బన్"],
+["ఢిల్లీ సింహాసనాన్ని అధిష్ఠించిన మొదటి మహిళ?", "రజియా సుల్తానా", "నూర్జహాన్", "రాణి దుర్గావతి", "చాంద్ బీబీ"],
+["రాజధానిని ఢిల్లీ నుంచి దౌలతాబాద్‌కు మార్చిన సుల్తాన్?", "మహమ్మద్ బిన్ తుగ్లక్", "అల్లావుద్దీన్ ఖిల్జీ", "ఫిరోజ్ షా తుగ్లక్", "ఇబ్రహీం లోడీ"],
+["మొదటి పానిపట్ యుద్ధం జరిగిన సంవత్సరం?", "1526", "1556", "1761", "1576"],
+["మొఘల్ సామ్రాజ్య స్థాపకుడు?", "బాబర్", "హుమాయూన్", "అక్బర్", "షేర్ షా సూరి"],
+["'దీన్-ఇ-ఇలాహీ' మతాన్ని ప్రారంభించిన చక్రవర్తి?", "అక్బర్", "జహంగీర్", "షాజహాన్", "ఔరంగజేబు"],
+["ఢిల్లీలోని ఎర్రకోటను నిర్మించినది?", "షాజహాన్", "అక్బర్", "బాబర్", "ఔరంగజేబు"],
+["విజయనగర సామ్రాజ్య స్థాపకులు?", "హరిహర, బుక్క రాయలు", "కృష్ణదేవరాయలు", "అళియ రామరాయలు", "దేవరాయలు"],
+["విజయనగర సామ్రాజ్య రాజధాని?", "హంపి", "పెనుకొండ", "చంద్రగిరి", "బాదామి"],
+["'ఆముక్తమాల్యద' గ్రంథ రచయిత?", "శ్రీకృష్ణదేవరాయలు", "అల్లసాని పెద్దన", "తెనాలి రామకృష్ణ", "పోతన"],
+["'అష్టదిగ్గజాలు' అనే కవులు ఎవరి ఆస్థానంలో ఉండేవారు?", "శ్రీకృష్ణదేవరాయలు", "రాజరాజ నరేంద్రుడు", "గణపతిదేవుడు", "అక్బర్"],
+["కాకతీయుల రాజధాని?", "ఓరుగల్లు (వరంగల్)", "హంపి", "రాజమహేంద్రవరం", "గోల్కొండ"],
+["రాణి రుద్రమదేవి ఏ రాజవంశానికి చెందినవారు?", "కాకతీయ", "చాళుక్య", "విజయనగర", "రెడ్డి"],
+["మరాఠా సామ్రాజ్య స్థాపకుడు?", "ఛత్రపతి శివాజీ", "బాజీరావు", "షాహూ", "తానాజీ"],
+["సముద్ర మార్గంలో భారతదేశానికి (1498) వచ్చిన మొదటి యూరోపియన్?", "వాస్కోడగామా", "కొలంబస్", "మెగల్లాన్", "అల్బుకర్క్"],
+["ప్లాసీ యుద్ధం జరిగిన సంవత్సరం?", "1757", "1764", "1857", "1761"],
+["బక్సర్ యుద్ధం జరిగిన సంవత్సరం?", "1764", "1757", "1799", "1857"],
+["'రాజ్యసంక్రమణ సిద్ధాంతం' (Doctrine of Lapse) ప్రవేశపెట్టినది?", "లార్డ్ డల్హౌసీ", "లార్డ్ వెల్లస్లీ", "లార్డ్ కర్జన్", "లార్డ్ రిప్పన్"],
+["సతీ సహగమనాన్ని నిషేధించిన గవర్నర్ జనరల్?", "విలియం బెంటింక్", "డల్హౌసీ", "కానింగ్", "కారన్‌వాలీస్"],
+["'సైన్య సహకార పద్ధతి' ప్రవేశపెట్టినది?", "లార్డ్ వెల్లస్లీ", "లార్డ్ డల్హౌసీ", "వారెన్ హేస్టింగ్స్", "లార్డ్ లిట్టన్"],
+["భారతదేశంలో మొదటి రైలు (1853) ఏ రెండు ప్రాంతాల మధ్య నడిచింది?", "బొంబాయి – థానే", "హౌరా – హుగ్లీ", "మద్రాసు – అరక్కోణం", "ఢిల్లీ – ఆగ్రా"],
+["'మైసూర్ పులి' అని ఎవరిని పిలుస్తారు?", "టిప్పు సుల్తాన్", "హైదర్ అలీ", "శివాజీ", "రంజిత్ సింగ్"],
+["బ్రహ్మసమాజ స్థాపకుడు?", "రాజా రామ్మోహన్ రాయ్", "దయానంద సరస్వతి", "వివేకానంద", "కేశవ చంద్రసేన్"],
+["ఆర్యసమాజ స్థాపకుడు?", "దయానంద సరస్వతి", "రామకృష్ణ పరమహంస", "రాజా రామ్మోహన్ రాయ్", "ఈశ్వరచంద్ర విద్యాసాగర్"],
+["రామకృష్ణ మిషన్ స్థాపకుడు?", "స్వామి వివేకానంద", "రామకృష్ణ పరమహంస", "దయానంద సరస్వతి", "అరవిందుడు"],
+["1893 చికాగో సర్వమత మహాసభలో ప్రసంగించిన భారతీయుడు?", "స్వామి వివేకానంద", "రవీంద్రనాథ్ ఠాగూర్", "మహాత్మా గాంధీ", "దయానంద సరస్వతి"],
+["కందుకూరి వీరేశలింగం ఏ సంస్కరణకు ప్రసిద్ధి?", "వితంతు పునర్వివాహాలు", "సతీ నిషేధం", "జమీందారీ రద్దు", "ఉప్పు సత్యాగ్రహం"],
+["ఋగ్వేదంలోని ప్రసిద్ధ 'గాయత్రీ మంత్రం' ఏ దేవతకు సంబంధించినది?", "సవిత (సూర్యుడు)", "ఇంద్రుడు", "అగ్ని", "వరుణుడు"],
+["నలంద విశ్వవిద్యాలయం ప్రస్తుతం ఏ రాష్ట్రంలో ఉంది?", "బీహార్", "ఉత్తరప్రదేశ్", "పశ్చిమ బెంగాల్", "ఒడిశా"],
+["1857 తిరుగుబాటు మే 10న ఏ నగరంలో ప్రారంభమైంది?", "మీరట్", "ఢిల్లీ", "కాన్పూర్", "ఝాన్సీ"],
+["1857 తిరుగుబాటులో మొదటి అమరవీరుడు?", "మంగళ్ పాండే", "తాంతియా తోపే", "నానా సాహెబ్", "కున్వర్ సింగ్"],
+["1857లో ఝాన్సీ నుంచి బ్రిటిష్‌వారితో పోరాడిన రాణి?", "లక్ష్మీబాయి", "అహల్యాబాయి", "కిత్తూరు చెన్నమ్మ", "దుర్గావతి"],
+["భారత జాతీయ కాంగ్రెస్ స్థాపించిన సంవత్సరం?", "1885", "1857", "1905", "1906"],
+["భారత జాతీయ కాంగ్రెస్ స్థాపకుడు?", "ఎ.ఓ. హ్యూమ్", "దాదాభాయ్ నౌరోజీ", "సురేంద్రనాథ్ బెనర్జీ", "ఫిరోజ్ షా మెహతా"],
+["భారత జాతీయ కాంగ్రెస్ మొదటి అధ్యక్షుడు?", "డబ్ల్యూ.సి. బెనర్జీ", "దాదాభాయ్ నౌరోజీ", "ఎ.ఓ. హ్యూమ్", "బద్రుద్దీన్ త్యాబ్జీ"],
+["బెంగాల్ విభజన జరిగిన సంవత్సరం?", "1905", "1911", "1885", "1919"],
+["బెంగాల్ విభజన చేసిన వైస్రాయ్?", "లార్డ్ కర్జన్", "లార్డ్ మింటో", "లార్డ్ రిప్పన్", "లార్డ్ లిట్టన్"],
+["'స్వరాజ్యం నా జన్మహక్కు, దాన్ని సాధించి తీరుతాను' అన్నది ఎవరు?", "బాలగంగాధర తిలక్", "మహాత్మా గాంధీ", "లాలా లజపతిరాయ్", "భగత్ సింగ్"],
+["ముస్లిం లీగ్ స్థాపించిన సంవత్సరం?", "1906", "1905", "1916", "1885"],
+["గాంధీజీ దక్షిణాఫ్రికా నుంచి భారత్‌కు తిరిగి వచ్చిన సంవత్సరం?", "1915", "1910", "1919", "1920"],
+["భారతదేశంలో గాంధీజీ మొదటి సత్యాగ్రహం (1917)?", "చంపారణ్", "ఖేడా", "అహ్మదాబాద్", "బార్డోలీ"],
+["జలియన్‌వాలాబాగ్ దురంతం జరిగిన సంవత్సరం?", "1919", "1920", "1915", "1922"],
+["జలియన్‌వాలాబాగ్‌లో కాల్పులకు ఆదేశించిన అధికారి?", "జనరల్ డయ్యర్", "లార్డ్ చెమ్స్‌ఫోర్డ్", "మైకేల్ ఓడ్వయర్", "లార్డ్ ఇర్విన్"],
+["సహాయ నిరాకరణ ఉద్యమం ప్రారంభమైన సంవత్సరం?", "1920", "1930", "1942", "1919"],
+["సహాయ నిరాకరణ ఉద్యమాన్ని గాంధీజీ ఆపడానికి కారణమైన సంఘటన?", "చౌరీ చౌరా", "జలియన్‌వాలాబాగ్", "కాకోరి", "దండి"],
+["సైమన్ కమిషన్ భారత్‌కు వచ్చిన సంవత్సరం?", "1928", "1927", "1930", "1919"],
+["'సైమన్ గో బ్యాక్' నిరసనలో లాఠీ దెబ్బలకు గాయపడి మరణించిన నాయకుడు?", "లాలా లజపతిరాయ్", "బాలగంగాధర తిలక్", "బిపిన్ చంద్రపాల్", "మోతీలాల్ నెహ్రూ"],
+["1929 లాహోర్ కాంగ్రెస్ (పూర్ణ స్వరాజ్ తీర్మానం) అధ్యక్షుడు?", "జవహర్‌లాల్ నెహ్రూ", "మహాత్మా గాంధీ", "మోతీలాల్ నెహ్రూ", "సుభాష్ చంద్రబోస్"],
+["క్విట్ ఇండియా ఉద్యమం ప్రారంభమైన సంవత్సరం?", "1942", "1930", "1920", "1946"],
+["క్విట్ ఇండియా ఉద్యమంలో గాంధీజీ ఇచ్చిన నినాదం?", "డూ ఆర్ డై (చేయండి లేదా చావండి)", "ఢిల్లీ చలో", "జై జవాన్ జై కిసాన్", "వందేమాతరం"],
+["'ఢిల్లీ చలో' నినాదం ఇచ్చిన నాయకుడు?", "సుభాష్ చంద్రబోస్", "మహాత్మా గాంధీ", "భగత్ సింగ్", "బాలగంగాధర తిలక్"],
+["ఆజాద్ హింద్ ఫౌజ్ (INA)కు నాయకత్వం వహించిన నాయకుడు?", "సుభాష్ చంద్రబోస్", "భగత్ సింగ్", "చంద్రశేఖర్ ఆజాద్", "లాలా హర్‌దయాళ్"],
+["భగత్ సింగ్‌తో పాటు ఉరితీయబడిన విప్లవకారులు?", "రాజ్‌గురు, సుఖ్‌దేవ్", "చంద్రశేఖర్ ఆజాద్, బిస్మిల్", "బటుకేశ్వర్ దత్, అష్ఫాఖుల్లా", "ఖుదీరామ్ బోస్, ప్రఫుల్ల చాకి"],
+["కాకోరి కుట్ర కేసు (1925)కు నాయకత్వం వహించినది?", "రాంప్రసాద్ బిస్మిల్", "భగత్ సింగ్", "సుఖ్‌దేవ్", "ఖుదీరామ్ బోస్"],
+["'భారత కోకిల' (Nightingale of India) అని ఎవరిని పిలుస్తారు?", "సరోజినీ నాయుడు", "లతా మంగేష్కర్", "అనిబిసెంట్", "అరుణా అసఫ్ అలీ"],
+["గదర్ పార్టీ స్థాపనలో కీలక పాత్ర పోషించిన నాయకుడు?", "లాలా హర్‌దయాళ్", "లాలా లజపతిరాయ్", "సుభాష్ చంద్రబోస్", "భగత్ సింగ్"],
+["ఖిలాఫత్ ఉద్యమానికి నాయకత్వం వహించినవారు?", "అలీ సోదరులు", "నెహ్రూ, పటేల్", "తిలక్, గోఖలే", "గాంధీ, అంబేద్కర్"],
+["గాంధీజీ పాల్గొన్న రౌండ్ టేబుల్ సమావేశం?", "రెండవది", "మొదటిది", "మూడవది", "అన్నింటిలోనూ"],
+["పూనా ఒప్పందం (1932) ఎవరి మధ్య జరిగింది?", "గాంధీ – అంబేద్కర్", "గాంధీ – ఇర్విన్", "నెహ్రూ – జిన్నా", "గాంధీ – జిన్నా"],
+["హోంరూల్ ఉద్యమం ప్రారంభించిన వారిలో ఒకరు?", "అనిబిసెంట్", "సరోజినీ నాయుడు", "కస్తూర్బా గాంధీ", "విజయలక్ష్మి పండిట్"],
+["'లోకమాన్య' అని ఎవరిని పిలుస్తారు?", "బాలగంగాధర తిలక్", "గోపాలకృష్ణ గోఖలే", "లాలా లజపతిరాయ్", "బిపిన్ చంద్రపాల్"],
+["'దేశబంధు' అని ఎవరిని పిలుస్తారు?", "చిత్తరంజన్ దాస్", "మోతీలాల్ నెహ్రూ", "సుభాష్ చంద్రబోస్", "రాజేంద్ర ప్రసాద్"],
+["'సరిహద్దు గాంధీ' అని ఎవరిని పిలుస్తారు?", "ఖాన్ అబ్దుల్ గఫార్ ఖాన్", "మౌలానా అబుల్ కలాం ఆజాద్", "వినోబా భావే", "జయప్రకాశ్ నారాయణ్"],
+["బ్రిటిష్ భారతదేశపు చివరి వైస్రాయ్?", "లార్డ్ మౌంట్‌బాటన్", "లార్డ్ వేవెల్", "లార్డ్ లిన్‌లిత్‌గో", "లార్డ్ ఇర్విన్"],
+["స్వతంత్ర భారతదేశపు మొదటి, చివరి భారతీయ గవర్నర్ జనరల్?", "సి. రాజగోపాలాచారి", "రాజేంద్ర ప్రసాద్", "సర్దార్ పటేల్", "మౌలానా ఆజాద్"],
+["స్వాతంత్ర్యం తర్వాత సంస్థానాలను భారత్‌లో విలీనం చేయడంలో కీలక పాత్ర పోషించినది?", "సర్దార్ వల్లభాయ్ పటేల్", "జవహర్‌లాల్ నెహ్రూ", "అంబేద్కర్", "రాజాజీ"],
+["దండి యాత్ర ఎక్కడ నుంచి ప్రారంభమైంది?", "సబర్మతి ఆశ్రమం", "సేవాగ్రామ్", "వార్ధా", "పోర్‌బందర్"],
+["'భారతదేశ వయోవృద్ధ నాయకుడు' (Grand Old Man of India) అని ఎవరిని పిలుస్తారు?", "దాదాభాయ్ నౌరోజీ", "బాలగంగాధర తిలక్", "గోపాలకృష్ణ గోఖలే", "మదన్ మోహన్ మాలవ్య"],
+["'సంపద తరలింపు సిద్ధాంతం' (Drain Theory) ప్రతిపాదించినది?", "దాదాభాయ్ నౌరోజీ", "ఆర్.సి. దత్", "గోఖలే", "రనడే"],
+["'జై జవాన్ జై కిసాన్' నినాదం ఇచ్చినది?", "లాల్ బహదూర్ శాస్త్రి", "జవహర్‌లాల్ నెహ్రూ", "ఇందిరా గాంధీ", "అటల్ బిహారీ వాజ్‌పేయి"],
+["వ్యక్తిగత సత్యాగ్రహం (1940)లో మొదటి సత్యాగ్రహి?", "వినోబా భావే", "జవహర్‌లాల్ నెహ్రూ", "సర్దార్ పటేల్", "రాజాజీ"],
+["క్రిప్స్ మిషన్ భారత్‌కు వచ్చిన సంవత్సరం?", "1942", "1946", "1940", "1945"],
+["క్యాబినెట్ మిషన్ భారత్‌కు వచ్చిన సంవత్సరం?", "1946", "1942", "1945", "1947"],
+["1929లో కేంద్ర శాసనసభలో బాంబు వేసినవారు?", "భగత్ సింగ్, బటుకేశ్వర్ దత్", "రాజ్‌గురు, సుఖ్‌దేవ్", "చంద్రశేఖర్ ఆజాద్, బిస్మిల్", "ఖుదీరామ్ బోస్, ప్రఫుల్ల చాకి"],
+["భారత స్వాతంత్ర్య చట్టాన్ని బ్రిటిష్ పార్లమెంట్ ఆమోదించిన సంవత్సరం?", "1947", "1946", "1935", "1950"],
+["'భారత ప్రభుత్వ చట్టం 1935' దేనికి ఆధారంగా నిలిచింది?", "భారత రాజ్యాంగ రూపకల్పనకు", "బెంగాల్ విభజనకు", "ఉప్పు సత్యాగ్రహానికి", "1857 తిరుగుబాటుకు"],
+["'కాంతి సంవత్సరం' దేనికి ప్రమాణం?", "దూరం", "కాలం", "వేగం", "కాంతి తీవ్రత"],
+["విద్యుత్ ప్రవాహానికి ప్రమాణం?", "ఆంపియర్", "ఓల్ట్", "ఓమ్", "వాట్"],
+["బలానికి ప్రమాణం?", "న్యూటన్", "జౌల్", "వాట్", "పాస్కల్"],
+["పని లేదా శక్తికి ప్రమాణం?", "జౌల్", "న్యూటన్", "వాట్", "ఆంపియర్"],
+["విద్యుత్ నిరోధానికి ప్రమాణం?", "ఓమ్", "ఓల్ట్", "ఆంపియర్", "కూలుమ్"],
+["శూన్యంలో కాంతి వేగం సుమారు ఎంత?", "3 లక్షల కి.మీ./సెకను", "3 వేల కి.మీ./సెకను", "340 మీ./సెకను", "30 వేల కి.మీ./సెకను"],
+["గాలిలో ధ్వని వేగం సుమారు ఎంత?", "340 మీ./సెకను", "3 లక్షల కి.మీ./సెకను", "1500 మీ./సెకను", "34 మీ./సెకను"],
+["హ్రస్వదృష్టి (దగ్గరివి మాత్రమే కనిపించడం) సరిచేయడానికి వాడే కటకం?", "పుటాకార కటకం", "కుంభాకార కటకం", "స్థూపాకార కటకం", "సమతల దర్పణం"],
+["కింది వాటిలో అయస్కాంతానికి ఆకర్షింపబడని లోహం?", "రాగి", "ఇనుము", "నికెల్", "కోబాల్ట్"],
+["సాధారణ ఉప్పు రసాయన నామం?", "సోడియం క్లోరైడ్", "సోడియం బైకార్బొనేట్", "కాల్షియం కార్బొనేట్", "పొటాషియం క్లోరైడ్"],
+["వంటసోడా రసాయన నామం?", "సోడియం బైకార్బొనేట్", "సోడియం క్లోరైడ్", "కాల్షియం ఆక్సైడ్", "సోడియం హైడ్రాక్సైడ్"],
+["'నవ్వు తెప్పించే వాయువు' (Laughing Gas)?", "నైట్రస్ ఆక్సైడ్", "కార్బన్ మోనాక్సైడ్", "అమ్మోనియా", "మీథేన్"],
+["వంట గ్యాస్ లీకైతే తెలియడానికి దానికి కలిపే వాసన పదార్థం?", "ఇథైల్ మెర్కాప్టాన్", "అమ్మోనియా", "క్లోరిన్", "మీథేన్"],
+["సాధారణ ఉష్ణోగ్రత వద్ద ద్రవరూపంలో ఉండే లోహం?", "పాదరసం", "సోడియం", "అల్యూమినియం", "సీసం"],
+["ప్రకృతిలో అత్యంత కఠినమైన పదార్థం?", "వజ్రం", "ఇనుము", "గ్రాఫైట్", "బంగారం"],
+["pH విలువ 7 ఉంటే ఆ ద్రావణం?", "తటస్థం", "ఆమ్లం", "క్షారం", "లవణం"],
+["నిమ్మకాయలో ఉండే ఆమ్లం?", "సిట్రిక్ ఆమ్లం", "లాక్టిక్ ఆమ్లం", "ఎసిటిక్ ఆమ్లం", "టార్టారిక్ ఆమ్లం"],
+["వాహనాల బ్యాటరీలో వాడే ఆమ్లం?", "సల్ఫ్యూరిక్ ఆమ్లం", "హైడ్రోక్లోరిక్ ఆమ్లం", "నైట్రిక్ ఆమ్లం", "ఎసిటిక్ ఆమ్లం"],
+["ఆవర్తన పట్టిక (Periodic Table) రూపొందించిన శాస్త్రవేత్త?", "మెండలీఫ్", "డాల్టన్", "రూథర్‌ఫర్డ్", "బోర్"],
+["పరమాణువులో ధనావేశం ఉన్న కణం?", "ప్రోటాన్", "ఎలక్ట్రాన్", "న్యూట్రాన్", "ఫోటాన్"],
+["ఎలక్ట్రాన్‌ను కనుగొన్న శాస్త్రవేత్త?", "జె.జె. థామ్సన్", "రూథర్‌ఫర్డ్", "చాడ్విక్", "న్యూటన్"],
+["'కణానికి శక్తి కేంద్రం' (Power house) అని దేనిని అంటారు?", "మైటోకాండ్రియా", "కేంద్రకం", "రైబోజోమ్", "హరితరేణువు"],
+["కణాన్ని మొదట కనుగొన్న శాస్త్రవేత్త?", "రాబర్ట్ హుక్", "రాబర్ట్ బ్రౌన్", "ల్యూవెన్‌హాక్", "డార్విన్"],
+["రక్తంలో ఆక్సిజన్‌ను తీసుకువెళ్ళే కణాలు?", "ఎర్ర రక్తకణాలు", "తెల్ల రక్తకణాలు", "రక్తఫలకికలు (ప్లేట్‌లెట్లు)", "ప్లాస్మా"],
+["రక్తం గడ్డకట్టడానికి సహాయపడేవి?", "రక్తఫలకికలు (ప్లేట్‌లెట్లు)", "ఎర్ర రక్తకణాలు", "తెల్ల రక్తకణాలు", "హిమోగ్లోబిన్"],
+["'సార్వత్రిక దాత' (Universal donor) రక్త గ్రూపు?", "O", "AB", "A", "B"],
+["మానవ శరీరంలో అతి పెద్ద గ్రంథి?", "కాలేయం", "క్లోమం", "థైరాయిడ్", "పిట్యూటరీ"],
+["ఇన్సులిన్ హార్మోన్‌ను ఉత్పత్తి చేసే గ్రంథి?", "క్లోమం", "కాలేయం", "థైరాయిడ్", "అడ్రినల్"],
+["మలేరియాను వ్యాపింపజేసేది?", "ఆడ అనాఫిలిస్ దోమ", "ఏడిస్ దోమ", "క్యూలెక్స్ దోమ", "ఈగ"],
+["డెంగ్యూ జ్వరాన్ని వ్యాపింపజేసే దోమ?", "ఏడిస్", "అనాఫిలిస్", "క్యూలెక్స్", "మాన్సోనియా"],
+["పెన్సిలిన్‌ను కనుగొన్న శాస్త్రవేత్త?", "అలెగ్జాండర్ ఫ్లెమింగ్", "లూయిస్ పాశ్చర్", "ఎడ్వర్డ్ జెన్నర్", "రాబర్ట్ కోచ్"],
+["మశూచి టీకాను కనుగొన్న శాస్త్రవేత్త?", "ఎడ్వర్డ్ జెన్నర్", "లూయిస్ పాశ్చర్", "జోనాస్ సాక్", "ఫ్లెమింగ్"],
+["రేబీస్ (పిచ్చికుక్క కాటు) టీకాను కనుగొన్నది?", "లూయిస్ పాశ్చర్", "ఎడ్వర్డ్ జెన్నర్", "రాబర్ట్ కోచ్", "జోనాస్ సాక్"],
+["DNA ద్వికుండలి (Double Helix) నిర్మాణాన్ని ప్రతిపాదించినవారు?", "వాట్సన్, క్రిక్", "మెండల్, డార్విన్", "హుక్, బ్రౌన్", "పాశ్చర్, కోచ్"],
+["పరిణామ సిద్ధాంతాన్ని (సహజ ఎంపిక) ప్రతిపాదించినది?", "చార్లెస్ డార్విన్", "గ్రెగర్ మెండల్", "లామార్క్", "హ్యూగో డి వ్రీస్"],
+["'జన్యుశాస్త్ర పితామహుడు' ఎవరు?", "గ్రెగర్ మెండల్", "చార్లెస్ డార్విన్", "వాట్సన్", "లామార్క్"],
+["మానవ కణంలో ఉండే క్రోమోజోముల సంఖ్య?", "46 (23 జతలు)", "44", "48", "23"],
+["అయోడిన్ లోపం వల్ల వచ్చే వ్యాధి?", "గాయిటర్", "రక్తహీనత", "రికెట్స్", "స్కర్వీ"],
+["ఇనుము లోపం వల్ల వచ్చే సమస్య?", "రక్తహీనత (అనీమియా)", "గాయిటర్", "రేచీకటి", "బెరిబెరి"],
+["విటమిన్ B1 లోపం వల్ల వచ్చే వ్యాధి?", "బెరిబెరి", "స్కర్వీ", "రికెట్స్", "పెల్లాగ్రా"],
+["'రామన్ ఎఫెక్ట్' దేనికి సంబంధించినది?", "కాంతి పరిక్షేపణం", "ధ్వని తరంగాలు", "విద్యుదయస్కాంతం", "రేడియోధార్మికత"],
+["జాతీయ విజ్ఞాన శాస్త్ర దినోత్సవం?", "ఫిబ్రవరి 28", "నవంబర్ 14", "మే 11", "జనవరి 12"],
+["సాపేక్ష సిద్ధాంతాన్ని ప్రతిపాదించినది?", "ఆల్బర్ట్ ఐన్‌స్టీన్", "ఐజాక్ న్యూటన్", "నీల్స్ బోర్", "స్టీఫెన్ హాకింగ్"],
+["రేడియోధార్మికతను కనుగొన్న శాస్త్రవేత్త?", "హెన్రీ బెకరెల్", "మేరీ క్యూరీ", "రూథర్‌ఫర్డ్", "రాంట్‌జన్"],
+["అన్నిటికంటే తేలికైన వాయువు?", "హైడ్రోజన్", "హీలియం", "ఆక్సిజన్", "నైట్రోజన్"],
+["భూపటలంలో అత్యధికంగా ఉండే మూలకం?", "ఆక్సిజన్", "సిలికాన్", "అల్యూమినియం", "ఇనుము"],
+["భూపటలంలో అత్యధికంగా ఉండే లోహం?", "అల్యూమినియం", "ఇనుము", "రాగి", "బంగారం"],
+["ఇస్రో (ISRO) ప్రధాన కార్యాలయం ఏ నగరంలో ఉంది?", "బెంగళూరు", "శ్రీహరికోట", "తిరువనంతపురం", "హైదరాబాద్"],
+["ఇస్రో (ISRO) స్థాపించిన సంవత్సరం?", "1969", "1962", "1975", "1980"],
+["ఆదిత్య-L1 మిషన్ దేనిని అధ్యయనం చేయడానికి?", "సూర్యుడు", "చంద్రుడు", "అంగారకుడు", "శుక్రుడు"],
+["మంగళ్‌యాన్ (మార్స్ ఆర్బిటర్ మిషన్) ప్రయోగించిన సంవత్సరం?", "2013", "2008", "2019", "2023"],
+["పాలు పెరుగుగా మారడానికి కారణమైన బ్యాక్టీరియా?", "లాక్టోబాసిల్లస్", "ఈస్ట్", "రైజోబియం", "సాల్మొనెల్లా"],
+["ఆహార గొలుసులో 'ఉత్పత్తిదారులు' ఎవరు?", "ఆకుపచ్చని మొక్కలు", "శాకాహారులు", "మాంసాహారులు", "విచ్ఛిన్నకారులు"],
+["ధ్వని తీవ్రతకు ప్రమాణం?", "డెసిబెల్", "హెర్ట్జ్", "వాట్", "న్యూటన్"],
+["విద్యుత్ బల్బులో తంతువుగా వాడే లోహం?", "టంగ్‌స్టన్", "రాగి", "అల్యూమినియం", "ఇనుము"],
+["ఆమ్ల వర్షానికి ప్రధాన కారణమైన వాయువులు?", "సల్ఫర్ డయాక్సైడ్, నైట్రోజన్ ఆక్సైడ్లు", "ఆక్సిజన్, హైడ్రోజన్", "హీలియం, ఆర్గాన్", "మీథేన్, నైట్రోజన్"],
+["భూతాపానికి (గ్లోబల్ వార్మింగ్) కారణమైన ప్రధాన గ్రీన్‌హౌస్ వాయువు?", "కార్బన్ డయాక్సైడ్", "ఆక్సిజన్", "నైట్రోజన్", "హైడ్రోజన్"],
+["ఓజోన్ పొర క్షీణతకు ప్రధాన కారణం?", "క్లోరోఫ్లోరో కార్బన్లు (CFC)", "ఆక్సిజన్", "నీటి ఆవిరి", "నైట్రోజన్"],
+["మొక్కలు ఆకుల ద్వారా నీటిని ఆవిరి రూపంలో విడుదల చేసే ప్రక్రియ?", "బాష్పోత్సేకం", "కిరణజన్య సంయోగక్రియ", "శ్వాసక్రియ", "పరాగసంపర్కం"],
+["మెదడులో శరీర సమతుల్యతను నియంత్రించే భాగం?", "అనుమస్తిష్కం (సెరిబెల్లమ్)", "మస్తిష్కం (సెరిబ్రమ్)", "మజ్జాముఖం", "హైపోథాలమస్"],
+["రాజ్యాంగ పరిషత్ మొదటి సమావేశం జరిగిన తేదీ?", "9 డిసెంబర్ 1946", "15 ఆగస్టు 1947", "26 నవంబర్ 1949", "26 జనవరి 1950"],
+["రాజ్యాంగ పరిషత్ శాశ్వత అధ్యక్షుడు?", "డా. రాజేంద్ర ప్రసాద్", "డా. బి.ఆర్. అంబేద్కర్", "జవహర్‌లాల్ నెహ్రూ", "సచ్చిదానంద సిన్హా"],
+["రాజ్యాంగ ముసాయిదా (డ్రాఫ్టింగ్) కమిటీ అధ్యక్షుడు?", "డా. బి.ఆర్. అంబేద్కర్", "డా. రాజేంద్ర ప్రసాద్", "కె.ఎం. మున్షీ", "అల్లాడి కృష్ణస్వామి అయ్యర్"],
+["రాజ్యాంగ పరిషత్ రాజ్యాంగాన్ని ఆమోదించిన తేదీ?", "26 నవంబర్ 1949", "26 జనవరి 1950", "15 ఆగస్టు 1947", "9 డిసెంబర్ 1946"],
+["ఏటా రాజ్యాంగ దినోత్సవం ఎప్పుడు జరుపుకుంటారు?", "నవంబర్ 26", "జనవరి 26", "ఆగస్టు 15", "డిసెంబర్ 9"],
+["అంబేద్కర్ 'రాజ్యాంగ హృదయం, ఆత్మ' అని పిలిచిన అధికరణ?", "ఆర్టికల్ 32", "ఆర్టికల్ 21", "ఆర్టికల్ 14", "ఆర్టికల్ 356"],
+["ప్రాథమిక హక్కులు రాజ్యాంగంలోని ఏ భాగంలో ఉన్నాయి?", "భాగం III", "భాగం IV", "భాగం II", "భాగం V"],
+["ఆదేశిక సూత్రాలు రాజ్యాంగంలోని ఏ భాగంలో ఉన్నాయి?", "భాగం IV", "భాగం III", "భాగం IV-A", "భాగం VI"],
+["ప్రాథమిక విధులు ఏ అధికరణలో ఉన్నాయి?", "ఆర్టికల్ 51A", "ఆర్టికల్ 21A", "ఆర్టికల్ 32", "ఆర్టికల్ 368"],
+["ప్రాథమిక విధులను ఏ రాజ్యాంగ సవరణ ద్వారా చేర్చారు?", "42వ సవరణ (1976)", "44వ సవరణ", "73వ సవరణ", "86వ సవరణ"],
+["ప్రాథమిక విధుల భావనను ఏ దేశం నుంచి తీసుకున్నారు?", "రష్యా (USSR)", "అమెరికా", "బ్రిటన్", "ఐర్లాండ్"],
+["ప్రాథమిక హక్కుల భావనను ఏ దేశ రాజ్యాంగం నుంచి తీసుకున్నారు?", "అమెరికా", "బ్రిటన్", "ఐర్లాండ్", "కెనడా"],
+["ఆదేశిక సూత్రాలను ఏ దేశ రాజ్యాంగం నుంచి తీసుకున్నారు?", "ఐర్లాండ్", "అమెరికా", "రష్యా", "ఆస్ట్రేలియా"],
+["పార్లమెంటరీ ప్రభుత్వ విధానాన్ని ఏ దేశం నుంచి తీసుకున్నారు?", "బ్రిటన్", "అమెరికా", "ఫ్రాన్స్", "కెనడా"],
+["అంటరానితనం నిర్మూలనను తెలిపే అధికరణ?", "ఆర్టికల్ 17", "ఆర్టికల్ 14", "ఆర్టికల్ 21", "ఆర్టికల్ 25"],
+["ఉచిత, నిర్బంధ విద్యా హక్కును తెలిపే అధికరణ?", "ఆర్టికల్ 21A", "ఆర్టికల్ 45", "ఆర్టికల్ 51A", "ఆర్టికల్ 19"],
+["విద్యా హక్కు చట్టం ఏ వయస్సు పిల్లలకు వర్తిస్తుంది?", "6 – 14 సంవత్సరాలు", "3 – 10 సంవత్సరాలు", "5 – 15 సంవత్సరాలు", "6 – 18 సంవత్సరాలు"],
+["రాష్ట్రపతి పదవికి కనీస వయస్సు?", "35 సంవత్సరాలు", "25 సంవత్సరాలు", "30 సంవత్సరాలు", "40 సంవత్సరాలు"],
+["లోక్‌సభ సభ్యుడిగా పోటీ చేయడానికి కనీస వయస్సు?", "25 సంవత్సరాలు", "30 సంవత్సరాలు", "21 సంవత్సరాలు", "35 సంవత్సరాలు"],
+["రాజ్యసభ సభ్యుడిగా ఎన్నికవడానికి కనీస వయస్సు?", "30 సంవత్సరాలు", "25 సంవత్సరాలు", "35 సంవత్సరాలు", "21 సంవత్సరాలు"],
+["రాజ్యసభకు ఛైర్మన్‌గా వ్యవహరించేది?", "ఉపరాష్ట్రపతి", "రాష్ట్రపతి", "లోక్‌సభ స్పీకర్", "ప్రధానమంత్రి"],
+["లోక్‌సభ పదవీకాలం?", "5 సంవత్సరాలు", "6 సంవత్సరాలు", "4 సంవత్సరాలు", "శాశ్వతం"],
+["రాజ్యసభ సభ్యుని పదవీకాలం?", "6 సంవత్సరాలు", "5 సంవత్సరాలు", "4 సంవత్సరాలు", "3 సంవత్సరాలు"],
+["జాతీయ అత్యవసర పరిస్థితిని తెలిపే అధికరణ?", "ఆర్టికల్ 352", "ఆర్టికల్ 356", "ఆర్టికల్ 360", "ఆర్టికల్ 368"],
+["రాష్ట్రాల్లో రాష్ట్రపతి పాలనను తెలిపే అధికరణ?", "ఆర్టికల్ 356", "ఆర్టికల్ 352", "ఆర్టికల్ 360", "ఆర్టికల్ 324"],
+["ఆర్థిక అత్యవసర పరిస్థితిని తెలిపే అధికరణ?", "ఆర్టికల్ 360", "ఆర్టికల్ 352", "ఆర్టికల్ 356", "ఆర్టికల్ 280"],
+["సుప్రీంకోర్టు న్యాయమూర్తుల పదవీ విరమణ వయస్సు?", "65 సంవత్సరాలు", "62 సంవత్సరాలు", "60 సంవత్సరాలు", "70 సంవత్సరాలు"],
+["హైకోర్టు న్యాయమూర్తుల పదవీ విరమణ వయస్సు?", "62 సంవత్సరాలు", "65 సంవత్సరాలు", "60 సంవత్సరాలు", "58 సంవత్సరాలు"],
+["ఓటు హక్కు వయస్సును 21 నుంచి 18కి తగ్గించిన సవరణ?", "61వ సవరణ", "42వ సవరణ", "73వ సవరణ", "52వ సవరణ"],
+["పంచాయతీ రాజ్ సంస్థలకు రాజ్యాంగ హోదా కల్పించిన సవరణ?", "73వ సవరణ", "74వ సవరణ", "42వ సవరణ", "61వ సవరణ"],
+["పట్టణ స్థానిక సంస్థలకు (మున్సిపాలిటీలు) రాజ్యాంగ హోదా ఇచ్చిన సవరణ?", "74వ సవరణ", "73వ సవరణ", "44వ సవరణ", "86వ సవరణ"],
+["GST (వస్తు సేవల పన్ను) కోసం చేసిన రాజ్యాంగ సవరణ?", "101వ సవరణ", "100వ సవరణ", "99వ సవరణ", "103వ సవరణ"],
+["భారత రాజ్యాంగంలో ప్రస్తుతం ఎన్ని షెడ్యూళ్ళు ఉన్నాయి?", "12", "8", "10", "14"],
+["రాజ్యాంగంలోని 8వ షెడ్యూల్‌లో ఎన్ని భాషలు ఉన్నాయి?", "22", "18", "14", "24"],
+["ఆర్థిక బిల్లు (Money Bill)ను ఏ సభలో మాత్రమే ప్రవేశపెట్టాలి?", "లోక్‌సభ", "రాజ్యసభ", "ఏ సభలోనైనా", "ఉభయ సభల సంయుక్త సమావేశం"],
+["ఎన్నికల సంఘం గురించి తెలిపే అధికరణ?", "ఆర్టికల్ 324", "ఆర్టికల్ 352", "ఆర్టికల్ 148", "ఆర్టికల్ 280"],
+["భారతదేశ మొదటి ప్రధాన ఎన్నికల కమిషనర్?", "సుకుమార్ సేన్", "టి.ఎన్. శేషన్", "కె.వి.కె. సుందరం", "ఎస్.పి. సేన్ వర్మ"],
+["కంప్ట్రోలర్ అండ్ ఆడిటర్ జనరల్ (CAG) గురించి తెలిపే అధికరణ?", "ఆర్టికల్ 148", "ఆర్టికల్ 76", "ఆర్టికల్ 324", "ఆర్టికల్ 280"],
+["భారత అటార్నీ జనరల్ గురించి తెలిపే అధికరణ?", "ఆర్టికల్ 76", "ఆర్టికల్ 148", "ఆర్టికల్ 165", "ఆర్టికల్ 124"],
+["రాష్ట్ర గవర్నర్‌ను నియమించేది ఎవరు?", "రాష్ట్రపతి", "ప్రధానమంత్రి", "ముఖ్యమంత్రి", "సుప్రీంకోర్టు ప్రధాన న్యాయమూర్తి"],
+["రాజ్యాంగ సవరణ విధానాన్ని తెలిపే అధికరణ?", "ఆర్టికల్ 368", "ఆర్టికల్ 360", "ఆర్టికల్ 352", "ఆర్టికల్ 32"],
+["సమానత్వ హక్కు రాజ్యాంగంలోని ఏ అధికరణల్లో ఉంది?", "ఆర్టికల్ 14 – 18", "ఆర్టికల్ 19 – 22", "ఆర్టికల్ 23 – 24", "ఆర్టికల్ 25 – 28"],
+["రాజ్యాంగ ప్రవేశిక (పీఠిక) ఏ పదాలతో మొదలవుతుంది?", "భారత ప్రజలమైన మేము", "భారత ప్రభుత్వం", "రాజ్యాంగ పరిషత్", "భారత పార్లమెంట్"],
+["రాజ్యసభకు రాష్ట్రపతి నామినేట్ చేసే సభ్యుల సంఖ్య?", "12", "2", "10", "15"],
+["భారత ఉపరాష్ట్రపతి పదవీకాలం?", "5 సంవత్సరాలు", "6 సంవత్సరాలు", "4 సంవత్సరాలు", "జీవితకాలం"],
+["'రాజ్యాంగ రక్షకుడు' (Guardian of the Constitution) అని దేనిని అంటారు?", "సుప్రీంకోర్టు", "పార్లమెంట్", "రాష్ట్రపతి", "ఎన్నికల సంఘం"],
+["హైకోర్టులకు రిట్లు జారీ చేసే అధికారం ఇచ్చే అధికరణ?", "ఆర్టికల్ 226", "ఆర్టికల్ 32", "ఆర్టికల్ 136", "ఆర్టికల్ 143"],
+["'హెబియస్ కార్పస్' రిట్ అర్థం?", "వ్యక్తిని (శరీరాన్ని) హాజరుపరచండి", "ఆదేశం", "నిషేధం", "ఏ అధికారంతో"],
+["కేంద్ర బడ్జెట్‌ను రాజ్యాంగంలో ఏ పేరుతో పిలుస్తారు?", "వార్షిక ఆర్థిక నివేదిక", "ఆర్థిక సర్వే", "ద్రవ్య బిల్లు", "కేటాయింపుల చట్టం"],
+["భారతదేశం ఏ రకమైన ప్రభుత్వ వ్యవస్థ?", "సర్వసత్తాక సామ్యవాద లౌకిక ప్రజాస్వామ్య గణతంత్రం", "రాచరికం", "అధ్యక్ష తరహా ప్రభుత్వం", "సైనిక పాలన"],
+["ఆర్థిక సంఘం (Finance Commission) గురించి తెలిపే అధికరణ?", "ఆర్టికల్ 280", "ఆర్టికల్ 324", "ఆర్టికల్ 148", "ఆర్టికల్ 360"],
+["లోక్‌సభ సమావేశాలకు అధ్యక్షత వహించేది?", "స్పీకర్", "ఉపరాష్ట్రపతి", "ప్రధానమంత్రి", "రాష్ట్రపతి"],
+["భారతీయ రిజర్వ్ బ్యాంక్ (RBI) స్థాపించిన సంవత్సరం?", "1935", "1947", "1949", "1969"],
+["RBI జాతీయీకరణ జరిగిన సంవత్సరం?", "1949", "1935", "1969", "1955"],
+["RBI ప్రధాన కార్యాలయం ఏ నగరంలో ఉంది?", "ముంబై", "న్యూఢిల్లీ", "కోల్‌కతా", "చెన్నై"],
+["₹1 నోటుపై సంతకం చేసేది ఎవరు?", "కేంద్ర ఆర్థిక కార్యదర్శి", "RBI గవర్నర్", "ఆర్థిక మంత్రి", "ప్రధానమంత్రి"],
+["పంచవర్ష ప్రణాళికల భావనను ఏ దేశం నుంచి తీసుకున్నారు?", "రష్యా (USSR)", "అమెరికా", "బ్రిటన్", "జపాన్"],
+["మొదటి పంచవర్ష ప్రణాళిక కాలం?", "1951 – 56", "1947 – 52", "1956 – 61", "1950 – 55"],
+["ప్రణాళికా సంఘం స్థానంలో ఏర్పాటు చేసిన సంస్థ?", "నీతి ఆయోగ్", "ఆర్థిక సంఘం", "GST కౌన్సిల్", "జాతీయ అభివృద్ధి మండలి"],
+["నీతి ఆయోగ్ ఏర్పాటైన సంవత్సరం?", "2015", "2014", "2017", "2010"],
+["నీతి ఆయోగ్‌కు అధ్యక్షుడు ఎవరు?", "ప్రధానమంత్రి", "రాష్ట్రపతి", "ఆర్థిక మంత్రి", "RBI గవర్నర్"],
+["GST అమల్లోకి వచ్చిన తేదీ?", "1 జూలై 2017", "1 ఏప్రిల్ 2017", "1 జనవరి 2018", "8 నవంబర్ 2016"],
+["GST కౌన్సిల్‌కు అధ్యక్షత వహించేది?", "కేంద్ర ఆర్థిక మంత్రి", "ప్రధానమంత్రి", "RBI గవర్నర్", "రాష్ట్రపతి"],
+["14 ప్రధాన బ్యాంకులను జాతీయం చేసిన సంవత్సరం?", "1969", "1980", "1955", "1991"],
+["స్టేట్ బ్యాంక్ ఆఫ్ ఇండియా పూర్వ పేరు?", "ఇంపీరియల్ బ్యాంక్ ఆఫ్ ఇండియా", "ప్రెసిడెన్సీ బ్యాంక్", "బ్యాంక్ ఆఫ్ హిందుస్తాన్", "అలహాబాద్ బ్యాంక్"],
+["భారతదేశంలో ఆర్థిక సరళీకరణ (LPG) సంస్కరణలు ప్రారంభమైన సంవత్సరం?", "1991", "1985", "2000", "1969"],
+["1991 ఆర్థిక సంస్కరణల సమయంలో ఆర్థిక మంత్రి?", "డా. మన్మోహన్ సింగ్", "పి. చిదంబరం", "ప్రణబ్ ముఖర్జీ", "యశ్వంత్ సిన్హా"],
+["'ద్రవ్యోల్బణం' (Inflation) అంటే?", "ధరల సాధారణ స్థాయి నిరంతరం పెరగడం", "ధరలు తగ్గడం", "ఉత్పత్తి పెరగడం", "నిరుద్యోగం పెరగడం"],
+["రెపో రేటును నిర్ణయించేది?", "RBI ద్రవ్య విధాన కమిటీ", "కేంద్ర ఆర్థిక శాఖ", "SEBI", "నీతి ఆయోగ్"],
+["GDP అంటే?", "స్థూల దేశీయోత్పత్తి", "స్థూల జాతీయ ఆదాయం", "తలసరి ఆదాయం", "నికర జాతీయోత్పత్తి"],
+["భారతదేశంలో హరిత విప్లవ పితామహుడు?", "ఎం.ఎస్. స్వామినాథన్", "వర్గీస్ కురియన్", "నార్మన్ బోర్లాగ్", "సి. సుబ్రమణ్యం"],
+["హరిత విప్లవం ప్రధానంగా ఏ పంటల ఉత్పత్తి పెంచింది?", "గోధుమ, వరి", "పత్తి, జనుము", "తేయాకు, కాఫీ", "నూనెగింజలు"],
+["'శ్వేత విప్లవం' దేనికి సంబంధించినది?", "పాల ఉత్పత్తి", "చేపల ఉత్పత్తి", "నూనెగింజలు", "పత్తి"],
+["'శ్వేత విప్లవ పితామహుడు' ఎవరు?", "వర్గీస్ కురియన్", "ఎం.ఎస్. స్వామినాథన్", "నార్మన్ బోర్లాగ్", "సి.వి. రామన్"],
+["'నీలి విప్లవం' దేనికి సంబంధించినది?", "చేపల ఉత్పత్తి", "పాల ఉత్పత్తి", "నూనెగింజలు", "నీటిపారుదల"],
+["'పసుపు విప్లవం' దేనికి సంబంధించినది?", "నూనెగింజలు", "పసుపు పంట", "గుడ్లు", "పండ్లు"],
+["స్టాక్ మార్కెట్లను నియంత్రించే సంస్థ?", "SEBI", "RBI", "NABARD", "IRDAI"],
+["బొంబాయి స్టాక్ ఎక్స్ఛేంజ్ (BSE) సూచీ పేరు?", "సెన్సెక్స్", "నిఫ్టీ", "నాస్‌డాక్", "డౌ జోన్స్"],
+["నేషనల్ స్టాక్ ఎక్స్ఛేంజ్ (NSE) సూచీ పేరు?", "నిఫ్టీ", "సెన్సెక్స్", "నిక్కీ", "హాంగ్ సెంగ్"],
+["నాబార్డ్ (NABARD) ప్రధానంగా దేని అభివృద్ధికి?", "వ్యవసాయం, గ్రామీణ అభివృద్ధి", "పరిశ్రమలు", "విదేశీ వాణిజ్యం", "గృహ నిర్మాణం"],
+["'ప్రధానమంత్రి జన్ ధన్ యోజన' ప్రధాన లక్ష్యం?", "అందరికీ బ్యాంకు ఖాతాలు", "ఉచిత గృహాలు", "పంటల బీమా", "ఉచిత విద్యుత్"],
+["మహాత్మా గాంధీ జాతీయ గ్రామీణ ఉపాధి హామీ పథకం ఏడాదికి ఎన్ని రోజుల పని హామీ ఇస్తుంది?", "100 రోజులు", "200 రోజులు", "150 రోజులు", "365 రోజులు"],
+["UPI (యూపీఐ) చెల్లింపు వ్యవస్థను అభివృద్ధి చేసిన సంస్థ?", "NPCI", "RBI", "SBI", "SEBI"],
+["భారతదేశ ఆర్థిక సంవత్సరం?", "ఏప్రిల్ 1 – మార్చి 31", "జనవరి 1 – డిసెంబర్ 31", "జూలై 1 – జూన్ 30", "అక్టోబర్ 1 – సెప్టెంబర్ 30"],
+["భారతదేశంలో జనాభా లెక్కలు సాధారణంగా ఎన్ని సంవత్సరాలకు ఒకసారి?", "10", "5", "15", "20"],
+["భారతదేశంలో మొదటి సమకాలిక (పూర్తి) జనాభా లెక్కలు జరిగిన సంవత్సరం?", "1881", "1872", "1901", "1951"],
+["కింది వాటిలో ప్రత్యక్ష పన్ను ఏది?", "ఆదాయపు పన్ను", "GST", "కస్టమ్స్ సుంకం", "ఎక్సైజ్ సుంకం"],
+["ప్రపంచ బ్యాంక్ ప్రధాన కార్యాలయం?", "వాషింగ్టన్ డి.సి.", "న్యూయార్క్", "జెనీవా", "లండన్"],
+["ప్రపంచ వాణిజ్య సంస్థ (WTO) ప్రధాన కార్యాలయం?", "జెనీవా", "వాషింగ్టన్ డి.సి.", "పారిస్", "వియన్నా"],
+["'మేక్ ఇన్ ఇండియా' కార్యక్రమం ప్రారంభమైన సంవత్సరం?", "2014", "2016", "2012", "2019"],
+["₹500, ₹1000 పాత నోట్ల రద్దు (డీమానిటైజేషన్) ప్రకటించిన తేదీ?", "8 నవంబర్ 2016", "1 జూలై 2017", "15 ఆగస్టు 2015", "26 జనవరి 2016"],
+["పాల ఉత్పత్తిలో ప్రపంచంలో భారతదేశ స్థానం?", "మొదటి స్థానం", "రెండవ స్థానం", "మూడవ స్థానం", "ఐదవ స్థానం"],
+["ఆదాయపు పన్ను విధించేది ఎవరు?", "కేంద్ర ప్రభుత్వం", "రాష్ట్ర ప్రభుత్వం", "పంచాయతీ", "RBI"],
+["కిసాన్ క్రెడిట్ కార్డు ఎవరి కోసం?", "రైతులు", "విద్యార్థులు", "ఉద్యోగులు", "వ్యాపారులు"],
+["ఆర్థిక సర్వేను పార్లమెంట్‌లో సాధారణంగా ఎప్పుడు ప్రవేశపెడతారు?", "బడ్జెట్‌కు ముందు", "బడ్జెట్ తర్వాత నెలకు", "ఎన్నికల సమయంలో", "ఏడాది చివరిలో"],
+["బీమా రంగాన్ని నియంత్రించే సంస్థ?", "IRDAI", "SEBI", "RBI", "NABARD"],
+["తలసరి ఆదాయం అంటే?", "జాతీయ ఆదాయం ÷ జనాభా", "జాతీయ ఆదాయం × జనాభా", "ప్రభుత్వ ఆదాయం", "పన్నుల మొత్తం"],
+["ఒలింపిక్స్‌లో వ్యక్తిగత స్వర్ణం గెలిచిన మొదటి భారతీయుడు?", "అభినవ్ బింద్రా", "నీరజ్ చోప్రా", "లియాండర్ పేస్", "సుశీల్ కుమార్"],
+["టోక్యో ఒలింపిక్స్‌లో జావెలిన్ త్రోలో స్వర్ణం గెలిచిన భారతీయుడు?", "నీరజ్ చోప్రా", "అభినవ్ బింద్రా", "బజరంగ్ పూనియా", "మిల్కా సింగ్"],
+["'హాకీ మాంత్రికుడు' అని ఎవరిని పిలుస్తారు?", "మేజర్ ధ్యాన్‌చంద్", "బల్బీర్ సింగ్", "ధనరాజ్ పిళ్ళై", "పి.ఆర్. శ్రీజేష్"],
+["జాతీయ క్రీడా దినోత్సవం?", "ఆగస్టు 29", "జనవరి 12", "అక్టోబర్ 2", "నవంబర్ 14"],
+["క్రీడల్లో భారతదేశ అత్యున్నత పురస్కారం?", "మేజర్ ధ్యాన్‌చంద్ ఖేల్ రత్న", "అర్జున అవార్డు", "ద్రోణాచార్య అవార్డు", "పద్మశ్రీ"],
+["సినిమా రంగంలో భారతదేశ అత్యున్నత పురస్కారం?", "దాదా సాహెబ్ ఫాల్కే అవార్డు", "భారతరత్న", "జ్ఞానపీఠ్", "పద్మభూషణ్"],
+["సాహిత్యంలో భారతదేశ అత్యున్నత పురస్కారం?", "జ్ఞానపీఠ్", "సాహిత్య అకాడమీ", "దాదా సాహెబ్ ఫాల్కే", "సరస్వతీ సమ్మాన్"],
+["జ్ఞానపీఠ్ పురస్కారం పొందిన మొదటి తెలుగు రచయిత?", "విశ్వనాథ సత్యనారాయణ", "సి. నారాయణ రెడ్డి", "రావూరి భరద్వాజ", "శ్రీశ్రీ"],
+["'డిస్కవరీ ఆఫ్ ఇండియా' గ్రంథ రచయిత?", "జవహర్‌లాల్ నెహ్రూ", "మహాత్మా గాంధీ", "అబ్దుల్ కలాం", "రవీంద్రనాథ్ ఠాగూర్"],
+["'వింగ్స్ ఆఫ్ ఫైర్' గ్రంథ రచయిత?", "ఏ.పి.జె. అబ్దుల్ కలాం", "జవహర్‌లాల్ నెహ్రూ", "అమర్త్య సేన్", "కిరణ్ బేడీ"],
+["'సత్యశోధన' (My Experiments with Truth) ఆత్మకథ ఎవరిది?", "మహాత్మా గాంధీ", "జవహర్‌లాల్ నెహ్రూ", "సుభాష్ చంద్రబోస్", "అంబేద్కర్"],
+["'మహాప్రస్థానం' కవితా సంపుటి రచయిత?", "శ్రీశ్రీ", "గురజాడ", "విశ్వనాథ సత్యనారాయణ", "దాశరథి"],
+["'వేయిపడగలు' నవల రచయిత?", "విశ్వనాథ సత్యనారాయణ", "శ్రీశ్రీ", "గుర్రం జాషువా", "చలం"],
+["చెస్ ప్రపంచ ఛాంపియన్ అయిన మొదటి భారతీయుడు?", "విశ్వనాథన్ ఆనంద్", "డి. గుకేష్", "పెంటేల హరికృష్ణ", "కోనేరు హంపి"],
+["ప్రపంచ ఆరోగ్య దినోత్సవం?", "ఏప్రిల్ 7", "జూన్ 5", "డిసెంబర్ 1", "మార్చి 22"],
+["అంతర్జాతీయ మహిళా దినోత్సవం?", "మార్చి 8", "మే 1", "జూన్ 21", "సెప్టెంబర్ 8"],
+["అంతర్జాతీయ యోగా దినోత్సవం?", "జూన్ 21", "జూన్ 5", "మార్చి 21", "జనవరి 21"],
+["జాతీయ ఓటర్ల దినోత్సవం?", "జనవరి 25", "జనవరి 26", "నవంబర్ 26", "అక్టోబర్ 2"],
+["జాతీయ యువజన దినోత్సవం (వివేకానంద జయంతి)?", "జనవరి 12", "జనవరి 23", "నవంబర్ 14", "ఆగస్టు 12"],
+["అమరవీరుల దినోత్సవం (గాంధీజీ వర్ధంతి)?", "జనవరి 30", "అక్టోబర్ 2", "మార్చి 23", "ఆగస్టు 15"],
+["జాతీయ గణిత దినోత్సవం (రామానుజన్ జయంతి)?", "డిసెంబర్ 22", "ఫిబ్రవరి 28", "మార్చి 14", "సెప్టెంబర్ 5"],
+["ప్రపంచ జల దినోత్సవం?", "మార్చి 22", "జూన్ 5", "ఏప్రిల్ 22", "మే 22"],
+["భారతదేశ మొదటి మహిళా ప్రధానమంత్రి?", "ఇందిరా గాంధీ", "ప్రతిభా పాటిల్", "సరోజినీ నాయుడు", "సుచేతా కృపలానీ"],
+["భారతదేశ మొదటి మహిళా రాష్ట్రపతి?", "ప్రతిభా పాటిల్", "ద్రౌపది ముర్ము", "ఇందిరా గాంధీ", "సరోజినీ నాయుడు"],
+["భారతదేశ మొదటి మహిళా ముఖ్యమంత్రి?", "సుచేతా కృపలానీ", "సరోజినీ నాయుడు", "జయలలిత", "మాయావతి"],
+["ఎవరెస్ట్ శిఖరం అధిరోహించిన మొదటి భారతీయ మహిళ?", "బచేంద్రి పాల్", "సంతోష్ యాదవ్", "అరుణిమా సిన్హా", "మాలావత్ పూర్ణ"],
+["ఎవరెస్ట్‌ను మొదటిసారి (1953) అధిరోహించినవారు?", "టెన్జింగ్ నార్గే, ఎడ్మండ్ హిల్లరీ", "బచేంద్రి పాల్, సంతోష్ యాదవ్", "నీల్ ఆర్మ్‌స్ట్రాంగ్, ఆల్డ్రిన్", "జార్జ్ మల్లోరీ, ఇర్విన్"],
+["అంతరిక్షంలోకి వెళ్ళిన మొదటి భారత సంతతి మహిళ?", "కల్పనా చావ్లా", "సునీతా విలియమ్స్", "బచేంద్రి పాల్", "టెస్సీ థామస్"],
+["ఆర్థిక శాస్త్రంలో నోబెల్ పొందిన మొదటి భారతీయుడు?", "అమర్త్య సేన్", "అభిజిత్ బెనర్జీ", "మన్మోహన్ సింగ్", "రఘురామ్ రాజన్"],
+["మదర్ థెరిసాకు ఏ రంగంలో నోబెల్ బహుమతి వచ్చింది?", "శాంతి", "సాహిత్యం", "వైద్యం", "రసాయన శాస్త్రం"],
+["భాషా ప్రాతిపదికన ఆంధ్రప్రదేశ్ రాష్ట్రం ఏర్పడిన తేదీ (1956)?", "నవంబర్ 1", "అక్టోబర్ 1", "జూన్ 2", "ఆగస్టు 15"],
+["విభజన తర్వాత ప్రస్తుత ఆంధ్రప్రదేశ్ ఏర్పడిన తేదీ?", "2 జూన్ 2014", "1 నవంబర్ 2014", "2 జూన్ 2015", "1 అక్టోబర్ 2014"],
+["భారతదేశ మొదటి ఉపరాష్ట్రపతి?", "డా. సర్వేపల్లి రాధాకృష్ణన్", "డా. జాకీర్ హుస్సేన్", "వి.వి. గిరి", "రాజేంద్ర ప్రసాద్"],
+["ప్రధానమంత్రిగా పనిచేసిన తెలుగు వ్యక్తి?", "పి.వి. నరసింహారావు", "నీలం సంజీవరెడ్డి", "ఎన్.టి. రామారావు", "వి.వి. గిరి"],
+["'భారతదేశ ఆర్థిక రాజధాని' అని ఏ నగరాన్ని పిలుస్తారు?", "ముంబై", "ఢిల్లీ", "బెంగళూరు", "కోల్‌కతా"],
+["కూచిపూడి నృత్యానికి పేరు తెచ్చిన కూచిపూడి గ్రామం ఏ జిల్లాలో ఉంది?", "కృష్ణా", "గుంటూరు", "పశ్చిమ గోదావరి", "ప్రకాశం"],
+["'ఎయిడ్స్' (AIDS) వ్యాధికి కారణం?", "వైరస్ (HIV)", "బ్యాక్టీరియా", "శిలీంధ్రం", "ప్రోటోజోవా"],
+["ఇంటర్నెట్‌లో 'WWW' పూర్తి రూపం?", "World Wide Web", "World Web Wide", "Wide World Web", "Web World Wide"]
 ];
 
+/* ---------- Firebase ---------- */
 const firebaseConfig={
   apiKey:"AIzaSyAOE3ShRs7OC0ACpwG0xateRAh0o2PNREQ",
   authDomain:"gkpoti.firebaseapp.com",
@@ -351,9 +727,15 @@ let db=null,offset=0;
 try{firebase.initializeApp(firebaseConfig);db=firebase.database();db.ref(".info/serverTimeOffset").on("value",s=>offset=s.val()||0);}catch(e){console.log(e);}
 const now=()=>Date.now()+offset;
 
+/* ---------- అడ్మిన్ ---------- */
+const ADMIN_KEY="tatababu";   // లింక్ ద్వారా: ...?admin=tatababu
+const ADMIN_PIN="2026";       // శీర్షికను 5 సార్లు నొక్కి ఈ పిన్ రాయండి
+
 const $=id=>document.getElementById(id);
-let isHost=false,code="",myId="",myName="",roomRef=null,meta={},plist={},dur=120,curRound=0,joinRound=-1;
-let R=0,W=0,lock=false,tick=null,order=[],qi=0,seed=0,endAt=0,hostEndTimer=null,lastSent=0,sendTimer=null,phase="";
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
+
+let code="",myId="",myName="",roomRef=null,meta=null,dur=10;
+let R=0,W=0,lock=false,tick=null,order=[],qi=0,endAt=0,sendTimer=null,lastSent=0,boardTimer=null,finished=false;
 
 /* ---------- utils ---------- */
 let muted=false,ac=null;
@@ -362,180 +744,195 @@ $("mute").onclick=()=>{muted=!muted;$("mute").textContent=muted?"🔇":"🔊";};
 function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));$(id).classList.add("on");}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function fmt(ms){const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
-function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
-function shuffle(arr,r){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function msg(id,t,bad){$(id).textContent=t;$(id).classList.toggle("err",!!bad);}
 function withTimeout(p,ms){return Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej("timeout"),ms))]);}
-function getName(){const n=$("nameIn").value.trim();if(!n){msg("homeMsg","దయచేసి ముందు మీ పేరు రాయండి ✏️",true);$("nameIn").focus();return null;}try{localStorage.setItem("gkName",n);}catch(e){}return n;}
-try{$("nameIn").value=localStorage.getItem("gkName")||"";}catch(e){}
-/* అడ్మిన్ లింక్: ...?admin=tatababu  – ఈ పదాన్ని మార్చుకోవాలంటే కింద ADMIN_KEY మార్చండి */
-const ADMIN_KEY="tatababu";
-const isAdmin=new URLSearchParams(location.search).get("admin")===ADMIN_KEY;
-/* రహస్య దారి: పైన శీర్షికను 5 సార్లు నొక్కి పిన్ రాయండి. పిన్ మార్చాలంటే ADMIN_PIN మార్చండి */
-const ADMIN_PIN="2026";
-let isAdminOk=isAdmin;
-try{if(localStorage.getItem("gkAdmin")==="1")isAdminOk=true;}catch(e){}
-function showAdmin(){isAdminOk=true;$("adminBox").style.display="";try{localStorage.setItem("gkAdmin","1");}catch(e){}}
-if(isAdminOk)showAdmin();
+function noDb(id){if(!db){msg(id,"ఇంటర్నెట్ కనెక్షన్ చెక్ చేసి పేజీని మళ్ళీ తెరవండి 🌐",true);return true;}return false;}
+function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36);}
+const QH=BANK.map(q=>hash(q[0]));
+
+$("nameIn").value=LS.get("gkName","");
+const params=new URLSearchParams(location.search);
+const urlRoom=(params.get("room")||"").replace(/\D/g,"").slice(0,4);
+if(urlRoom){$("codeIn").value=urlRoom;msg("homeMsg","👆 మీ పేరు రాసి ఆట ప్రారంభించండి");}
+
+/* ---------- అడ్మిన్ బటన్ చూపించడం ---------- */
+let isAdmin=params.get("admin")===ADMIN_KEY||LS.get("gkAdmin",false)===true;
+function showAdmin(){isAdmin=true;LS.set("gkAdmin",true);$("adminBox").style.display="";const hr=LS.get("gkHostRoom",null);if(hr){$("resumeHostBtn").style.display="";$("resumeHostBtn").textContent="📊 మీ ప్రస్తుత పోటీ ("+hr+") తెరవండి";}}
+if(isAdmin)showAdmin();
 let taps=0,tapT=null;
-document.querySelector("#home h1").addEventListener("click",()=>{
+$("title").addEventListener("click",()=>{
   taps++;clearTimeout(tapT);tapT=setTimeout(()=>taps=0,2000);
-  if(taps>=5){taps=0;
-    if(isAdminOk){if(confirm("ఈ మొబైల్ నుంచి అడ్మిన్ బటన్ తీసేయాలా?")){try{localStorage.removeItem("gkAdmin");}catch(e){}isAdminOk=false;$("adminBox").style.display="none";}return;}
-    const p=prompt("అడ్మిన్ పిన్ రాయండి:");
-    if(p===null)return;
-    if(p.trim()===ADMIN_PIN)showAdmin();else alert("పిన్ తప్పు ❌");
-  }
+  if(taps<5)return;taps=0;
+  if(isAdmin){if(confirm("ఈ మొబైల్ నుంచి అడ్మిన్ బటన్ తీసేయాలా?")){LS.del("gkAdmin");isAdmin=false;$("adminBox").style.display="none";}return;}
+  const p=prompt("అడ్మిన్ పిన్ రాయండి:");if(p===null)return;
+  if(p.trim()===ADMIN_PIN)showAdmin();else alert("పిన్ తప్పు ❌");
 });
-const urlRoom=new URLSearchParams(location.search).get("room");
-if(urlRoom){$("codeIn").value=urlRoom.replace(/\D/g,"").slice(0,4);msg("homeMsg","👆 మీ పేరు రాసి \"పోటీలో చేరండి\" నొక్కండి");}
-function noDb(){if(!db){msg("homeMsg","ఇంటర్నెట్ కనెక్షన్ చెక్ చేసి పేజీని మళ్ళీ తెరవండి 🌐",true);return true;}return false;}
-function amPlayer(){const p=plist[myId];return !!(p&&!p.late);}
-
-/* తాత్కాలికంగా నెట్ పోయి వస్తే మళ్ళీ "ఆన్‌లైన్" గా గుర్తించు */
-if(db)db.ref(".info/connected").on("value",s=>{
-  if(s.val()&&roomRef&&myId&&plist[myId]){const r=roomRef.child("players/"+myId);r.onDisconnect().update({on:false});r.update({on:true});}
-});
-
-/* ---------- HOST ---------- */
-$("createBtn").onclick=async()=>{
-  if(!isAdminOk)return;
-  const n=getName();if(!n||noDb())return;
-  myName=n;$("createBtn").disabled=true;msg("homeMsg","⏳ గది సృష్టిస్తున్నాం...");
-  try{
-    code="";
-    for(let t=0;t<10&&!code;t++){
-      const c=String(1000+Math.floor(Math.random()*9000));
-      const v=(await withTimeout(db.ref("rooms/"+c+"/meta").get(),12000)).val();
-      if(!v||now()-(v.created||0)>6*3600*1000)code=c;   // 6 గంటలకంటే పాత గదిని మళ్ళీ వాడుకోవచ్చు
-    }
-    if(!code)throw "nocode";
-    roomRef=db.ref("rooms/"+code);
-    myId="h"+Math.random().toString(36).slice(2,10);
-    const players={};
-    if($("hostPlay").checked)players[myId]={name:myName,r:0,w:0,on:true,late:false};
-    await withTimeout(roomRef.set({meta:{state:"lobby",created:firebase.database.ServerValue.TIMESTAMP,round:0,dur},players}),12000);
-    isHost=true;
-    if($("hostPlay").checked)roomRef.child("players/"+myId).onDisconnect().update({on:false});
-    setupShare();listen();
-  }catch(e){$("createBtn").disabled=false;msg("homeMsg","గది సృష్టించలేకపోయాం. ఇంటర్నెట్ చెక్ చేసి మళ్ళీ ప్రయత్నించండి.",true);}
-};
-function setupShare(){
-  const link=location.origin+location.pathname+"?room="+code;  // పిల్లల లింక్‌లో admin ఉండదు
-  $("codeShow").textContent=code;$("linkShow").textContent=location.protocol==="file:"?"":link;
-  $("waShare").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent("🧠 జనరల్ నాలెడ్జ్ పోటీలో చేరండి!\nకోడ్: "+code+(location.protocol==="file:"?"":"\n"+link)),"_blank");
-  $("copyLink").onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(link):Promise.reject()).then(()=>msg("lobbyMsg","✅ లింక్ కాపీ అయింది")).catch(()=>prompt("ఈ లింక్ కాపీ చేయండి:",link));};
-  $("hostShare").style.display="";$("hostCtl").style.display="";$("guestWait").style.display="none";
-  if(location.protocol==="file:")msg("lobbyMsg","ℹ️ ఈ ఫైల్ వెబ్‌సైట్‌లో లేదు కాబట్టి లింక్ పనిచేయదు. పిల్లలకు కోడ్ చెప్పండి – వాళ్ళ మొబైల్‌లో ఇదే ఫైల్ తెరిచి కోడ్ రాస్తే చేరతారు.");
-}
-$("hostPlay").onchange=()=>{
-  if(!isHost)return;
-  const r=roomRef.child("players/"+myId);
-  if($("hostPlay").checked){r.set({name:myName,r:0,w:0,on:true,late:false});r.onDisconnect().update({on:false});}
-  else{r.onDisconnect().cancel();r.remove();}
-};
 document.querySelectorAll("#segT button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#segT button").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");dur=+b.dataset.v;});
 
-$("startBtn").onclick=async()=>{
-  $("startBtn").disabled=true;
-  const round=(meta.round||0)+1,sd=Math.floor(Math.random()*1e9),startAt=Math.round(now()+4500);
-  const up={};
-  for(const [id,p] of Object.entries(plist)){
-    if(!p.on)up["players/"+id]=null;   // ఆఫ్‌లైన్ వాళ్ళను తీసేయి
-    else{up["players/"+id+"/r"]=0;up["players/"+id+"/w"]=0;up["players/"+id+"/late"]=false;}
-  }
-  Object.assign(up,{"meta/state":"playing","meta/round":round,"meta/seed":sd,"meta/dur":dur,"meta/startAt":startAt});
-  try{await roomRef.update(up);}catch(e){$("startBtn").disabled=false;msg("lobbyMsg","ప్రారంభించలేకపోయాం. మళ్ళీ నొక్కండి.",true);return;}
-  clearTimeout(hostEndTimer);
-  hostEndTimer=setTimeout(()=>{if(meta.state==="playing"&&meta.round===round)roomRef.child("meta/state").set("done");},startAt-now()+dur*1000+3000);
+/* ================= HOST ================= */
+$("createBtn").onclick=async()=>{
+  if(!isAdmin||noDb("homeMsg"))return;
+  $("createBtn").disabled=true;msg("homeMsg","⏳ పోటీ సృష్టిస్తున్నాం...");
+  try{
+    let c="";
+    for(let t=0;t<12&&!c;t++){
+      const x=String(1000+Math.floor(Math.random()*9000));
+      const v=(await withTimeout(db.ref("rooms/"+x+"/meta").get(),12000)).val();
+      if(!v||v.state==="closed"&&now()-(v.closedAt||0)>24*3600*1000||now()-(v.created||0)>7*24*3600*1000)c=x;
+    }
+    if(!c)throw "nocode";
+    await withTimeout(db.ref("rooms/"+c).set({meta:{state:"open",dur,created:firebase.database.ServerValue.TIMESTAMP}}),12000);
+    LS.set("gkHostRoom",c);
+    openHost(c);
+  }catch(e){msg("homeMsg","పోటీ సృష్టించలేకపోయాం. ఇంటర్నెట్ చెక్ చేసి మళ్ళీ ప్రయత్నించండి.",true);}
+  $("createBtn").disabled=false;
 };
-$("againBtn").onclick=()=>{if(isHost)roomRef.child("meta/state").set("lobby");};
+$("resumeHostBtn").onclick=()=>{const hr=LS.get("gkHostRoom",null);if(hr&&!noDb("homeMsg"))openHost(hr);};
+let hostPlayers={};
+function openHost(c){
+  code=c;roomRef=db.ref("rooms/"+c);
+  const link=location.origin+location.pathname+"?room="+c;
+  $("hCode").textContent=c;
+  $("hLink").textContent=location.protocol==="file:"?"":link;
+  $("waShare").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent("🧠 జనరల్ నాలెడ్జ్ పోటీలో పాల్గొనండి!\nపోటీ కోడ్: "+c+(location.protocol==="file:"?"":"\n"+link)),"_blank");
+  $("copyLink").onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(link):Promise.reject()).then(()=>msg("hostMsg","✅ లింక్ కాపీ అయింది")).catch(()=>prompt("ఈ లింక్ కాపీ చేయండి:",link));};
+  show("host");
+  roomRef.child("meta").on("value",s=>{
+    meta=s.val();
+    if(!meta){msg("hostMsg","ఈ పోటీ కనిపించడం లేదు.",true);return;}
+    $("hInfo").textContent="ఒక్కొక్కరికి సమయం: "+meta.dur+" నిమిషాలు";
+    const closed=meta.state==="closed";
+    $("closeBtn").style.display=closed?"none":"";
+    $("newBtn").style.display=closed?"":"none";
+    msg("hostMsg",closed?"🏁 పోటీ ముగిసింది. ఫలితాలు అందరికీ ప్రకటించబడ్డాయి.":"🟢 పోటీ జరుగుతోంది – కోడ్ ఉన్నవారు ఎప్పుడైనా చేరవచ్చు.");
+    renderHost();
+  });
+  roomRef.child("players").on("value",s=>{hostPlayers=s.val()||{};renderHost();});
+  clearInterval(boardTimer);boardTimer=setInterval(renderHost,5000);
+}
+function rankList(obj){
+  return Object.entries(obj||{}).filter(([,p])=>p&&p.name).map(([id,p])=>({id,name:p.name,r:p.r|0,w:p.w|0,start:p.start||0,end:p.end||0,done:!!p.done})).sort((a,b)=>b.r-a.r||a.w-b.w||a.start-b.start);
+}
+function boardHTML(list,myid,withStatus){
+  const medals=["🥇","🥈","🥉"];let place=0;
+  return list.map((p,i)=>{
+    if(i>0&&!(p.r===list[i-1].r&&p.w===list[i-1].w))place=i;
+    const playing=!p.done&&now()<p.end;
+    const st=withStatus?`<span class="st">${playing?"⏳ "+fmt(p.end-now()):"✅ పూర్తి"}</span>`:"";
+    return `<div class="lr ${p.id===myid?"me":""}"><span>${medals[place]||(place+1)+"."}</span><span class="nm">${esc(p.name)}</span>${st}<span class="sc">✔ ${p.r} · ✘ ${p.w}</span></div>`;
+  }).join("")||'<div class="small">ఇంకా ఎవరూ చేరలేదు...</div>';
+}
+function renderHost(){
+  if(!$("host").classList.contains("on"))return;
+  const list=rankList(hostPlayers);
+  const playing=list.filter(p=>!p.done&&now()<p.end).length;
+  $("hStats").innerHTML=`<span>👥 మొత్తం: ${list.length}</span><span>⏳ ఆడుతున్నవారు: ${playing}</span><span>✅ పూర్తి: ${list.length-playing}</span>`;
+  $("hBoard").innerHTML=boardHTML(list,"",true);
+}
+$("closeBtn").onclick=()=>{
+  const playing=rankList(hostPlayers).filter(p=>!p.done&&now()<p.end).length;
+  if(!confirm((playing?playing+" మంది ఇంకా ఆడుతున్నారు. ":"")+"పోటీ ముగించి ఫలితాలు ప్రకటించాలా?"))return;
+  roomRef.child("meta").update({state:"closed",closedAt:firebase.database.ServerValue.TIMESTAMP});
+};
+$("newBtn").onclick=()=>{clearInterval(boardTimer);if(roomRef){roomRef.child("meta").off();roomRef.child("players").off();}LS.del("gkHostRoom");$("resumeHostBtn").style.display="none";show("home");};
 
-/* ---------- GUEST ---------- */
+/* ================= PLAYER ================= */
 $("joinBtn").onclick=async()=>{
-  const n=getName();if(!n||noDb())return;
+  const n=$("nameIn").value.trim();
+  if(!n){msg("homeMsg","దయచేసి ముందు మీ పేరు రాయండి ✏️",true);$("nameIn").focus();return;}
   const c=$("codeIn").value.replace(/\D/g,"");
   if(c.length!==4){msg("homeMsg","4 అంకెల పోటీ కోడ్ రాయండి 🔢",true);return;}
-  myName=n;code=c;$("joinBtn").disabled=true;msg("homeMsg","⏳ పోటీకి కలుపుతున్నాం...");
+  if(noDb("homeMsg"))return;
+  LS.set("gkName",n);myName=n;code=c;
+  $("joinBtn").disabled=true;msg("homeMsg","⏳ పోటీకి కలుపుతున్నాం...");
   try{
-    const m=(await withTimeout(db.ref("rooms/"+c+"/meta").get(),12000)).val();
-    if(!m||now()-(m.created||0)>12*3600*1000){$("joinBtn").disabled=false;msg("homeMsg","ఈ కోడ్ ("+c+") తో పోటీ లేదు. టీచర్‌ను సరైన కోడ్ అడగండి.",true);return;}
+    meta=(await withTimeout(db.ref("rooms/"+c+"/meta").get(),12000)).val();
+    if(!meta){msg("homeMsg","ఈ కోడ్ ("+c+") తో పోటీ లేదు. టీచర్‌ను సరైన కోడ్ అడగండి.",true);$("joinBtn").disabled=false;return;}
     roomRef=db.ref("rooms/"+c);
-    const ref=roomRef.child("players").push();myId=ref.key;
-    const late=m.state==="playing";if(late)joinRound=m.round;
-    await withTimeout(ref.set({name:myName,r:0,w:0,on:true,late}),12000);
-    ref.onDisconnect().update({on:false});
-    $("hostShare").style.display="none";$("hostCtl").style.display="none";$("guestWait").style.display="";
-    $("codeShow").textContent=code;
-    listen();
+    const saved=LS.get("gkPlay_"+c,null);
+    // ఇదే మొబైల్‌లో ఇంతకుముందు ఈ పోటీలో ఆడితే – మళ్ళీ ఆడనివ్వకుండా ఫలితం చూపించు / మధ్యలో ఆగితే కొనసాగించు
+    if(saved&&saved.id&&saved.name===n){   // ఒకే మొబైల్‌లో వేరే పేరుతో అయితే కొత్త ఆటగాడిగా చేరవచ్చు
+      myId=saved.id;myName=saved.name||n;attempt=saved.attempt||1;
+      if(!saved.finished&&now()<saved.endAt&&meta.state!=="closed"){resumeGame(saved);}
+      else{R=saved.R|0;W=saved.W|0;finishGame(true);}
+      $("joinBtn").disabled=false;msg("homeMsg","");return;
+    }
+    if(meta.state==="closed"){msg("homeMsg","ఈ పోటీ ముగిసింది. కొత్త కోడ్ కోసం టీచర్‌ను అడగండి.",true);$("joinBtn").disabled=false;return;}
+    attempt=1;
+    await startAttempt();
+    $("joinBtn").disabled=false;msg("homeMsg","");
   }catch(e){$("joinBtn").disabled=false;msg("homeMsg","కనెక్ట్ కాలేదు. ఇంటర్నెట్ చెక్ చేసి మళ్ళీ ప్రయత్నించండి.",true);}
 };
 
-/* ---------- LISTEN (host & guests) ---------- */
-function listen(){
-  roomRef.child("players").on("value",s=>{plist=s.val()||{};onPlayers();});
-  roomRef.child("meta").on("value",s=>{
-    const m=s.val();
-    if(!m){if(!isHost){alert("పోటీ గది మూసివేయబడింది.");location.href=location.pathname;}return;}
-    meta=m;onMeta();
-  });
+/* కొత్త ప్రయత్నం (మొదటిసారి లేదా మళ్ళీ) – ప్రతి ప్రయత్నం స్కోర్‌బోర్డ్‌లో వేరుగా కనిపిస్తుంది */
+let attempt=1;
+async function startAttempt(){
+  const ref=roomRef.child("players").push();myId=ref.key;
+  const start=Math.round(now()+3500);endAt=start+meta.dur*60000;
+  const label=attempt>1?myName+" ("+attempt+"వ సారి)":myName;
+  await withTimeout(ref.set({name:label,r:0,w:0,start,end:endAt,done:false}),12000);
+  R=0;W=0;qi=0;order=buildOrder();finished=false;
+  saveState();
+  startCountdown(start);
 }
-function onMeta(){
-  if(meta.state==="lobby"){
-    phase="lobby";clearInterval(tick);show("lobby");msg("lobbyMsg","");renderLobby();
-    if(isHost)$("startBtn").disabled=onlineCount()<2;
-  }else if(meta.state==="playing"){
-    if(meta.round===joinRound&&!isHost){phase="late";show("lobby");renderLobby();msg("lobbyMsg","⏳ ఒక ఆట జరుగుతోంది – తర్వాతి ఆటలో మీరు ఆడతారు.");return;}
-    if(meta.round!==curRound)startRound();
-  }else if(meta.state==="done"){
-    if(meta.round===curRound||isHost){phase="done";clearInterval(tick);showResult();}
-    else{phase="late";show("lobby");renderLobby();msg("lobbyMsg","⏳ టీచర్ కొత్త ఆట ప్రారంభించే వరకు వేచి ఉండండి.");}
-  }
-}
-function onPlayers(){
-  if(phase==="lobby"||phase==="late")renderLobby();
-  else if(phase==="playing"||phase==="wait")renderBoard(boardList());
-  else if(phase==="done")showResult(true);
-}
-function onlineCount(){return Object.values(plist).filter(p=>p.on).length;}
-function renderLobby(){
-  $("codeShow").textContent=code;
-  const list=Object.entries(plist);
-  $("pcount").textContent=onlineCount();
-  $("plist").innerHTML=list.map(([id,p])=>`<span class="chip ${p.on?"":"off"}">${id===myId?"⭐ ":""}${esc(p.name||"?")}</span>`).join("")||'<span class="small">ఇంకా ఎవరూ చేరలేదు...</span>';
-  if(isHost&&meta.state==="lobby")$("startBtn").disabled=onlineCount()<2;
-}
-function boardList(){return Object.entries(plist).filter(([,p])=>!p.late&&p.name).map(([id,p])=>({id,name:p.name,r:p.r|0,w:p.w|0})).sort((a,b)=>b.r-a.r||a.w-b.w);}
+$("againBtn").onclick=async()=>{
+  if(meta&&meta.state==="closed"){msg("againMsg","పోటీ ముగిసింది. కొత్త కోడ్ కోసం టీచర్‌ను అడగండి.",true);return;}
+  $("againBtn").disabled=true;msg("againMsg","⏳ కొత్త ఆట సిద్ధం చేస్తున్నాం...");
+  try{
+    clearInterval(boardTimer);roomRef.child("meta").off();
+    attempt++;await startAttempt();msg("againMsg","");
+  }catch(e){attempt--;msg("againMsg","కనెక్ట్ కాలేదు. మళ్ళీ ప్రయత్నించండి.",true);}
+  $("againBtn").disabled=false;
+};
 
-/* ---------- ROUND ---------- */
-function startRound(){
-  curRound=meta.round;dur=meta.dur;seed=meta.seed;
-  const startAt=meta.startAt;endAt=startAt+dur*1000;
-  const spect=!amPlayer();
-  R=0;W=0;qi=0;lastSent=0;order=shuffle(BANK.map((_,i)=>i),rng(seed));
-  $("gR").textContent=0;$("gW").textContent=0;
-  $("gName").textContent=spect?"👩‍🏫 "+myName+" (చూస్తున్నారు)":myName;
-  $("game").classList.toggle("spect",spect);$("board").innerHTML="";
-  phase="count";show("count");
-  let last=-1,started=false;
+/* ఆడని ప్రశ్నలు ముందు, ఆడినవి (అన్నీ అయిపోయాకే) తర్వాత */
+function buildOrder(){
+  const seen=new Set(LS.get("gkSeen",[]));
+  let fresh=[],old=[];
+  BANK.forEach((_,i)=>(seen.has(QH[i])?old:fresh).push(i));
+  if(fresh.length<20){LS.set("gkSeen",[]);fresh=fresh.concat(old);old=[];}   // దాదాపు అన్నీ ఆడేస్తే మళ్ళీ మొదటి నుంచి
+  return shuffle(fresh).concat(shuffle(old));
+}
+function markSeen(i){const s=LS.get("gkSeen",[]);if(!s.includes(QH[i])){s.push(QH[i]);LS.set("gkSeen",s);}}
+function saveState(){LS.set("gkPlay_"+code,{id:myId,name:myName,endAt,R,W,qi,order,finished,attempt});}
+
+function startCountdown(start){
+  finished=false;
+  $("gName").textContent=myName;$("gR").textContent=R;$("gW").textContent=W;
+  show("count");let last=-1;
   clearInterval(tick);
   tick=setInterval(()=>{
     const t=now();
-    if(t<startAt){const n=Math.ceil((startAt-t)/1000);if(n!==last){last=n;$("cnum").textContent=n;beep(600,.12);}return;}
-    if(!started){started=true;phase="playing";beep(1200,.3);show("game");renderBoard(boardList());if(!spect)nextQ();}
-    const left=endAt-t;$("clock").textContent=fmt(left);
-    $("clock").classList.toggle("hurry",left<=10000);
-    if(left<=0){clearInterval(tick);timeUp(spect);}
-  },150);
+    if(t<start){const n=Math.ceil((start-t)/1000);if(n!==last){last=n;$("cnum").textContent=n;beep(600,.12);}return;}
+    clearInterval(tick);beep(1200,.3);runGame();
+  },100);
+}
+function resumeGame(s){
+  endAt=s.endAt;R=s.R|0;W=s.W|0;qi=s.qi|0;order=s.order&&s.order.length?s.order:buildOrder();finished=false;
+  $("gName").textContent=myName;$("gR").textContent=R;$("gW").textContent=W;
+  runGame();
+}
+function runGame(){
+  show("game");nextQ();
+  clearInterval(tick);
+  tick=setInterval(()=>{
+    const left=endAt-now();$("clock").textContent=fmt(left);
+    $("clock").classList.toggle("hurry",left<=30000);
+    if(left<=0){clearInterval(tick);finishGame(false);}
+  },250);
+  // టీచర్ పోటీ ముగిస్తే ఆట ఆపేయి
+  roomRef.child("meta/state").off();
+  roomRef.child("meta/state").on("value",s=>{if(s.val()==="closed"&&!finished){clearInterval(tick);finishGame(false);}});
 }
 function nextQ(){
-  if(qi>=order.length)qi=0;
-  const idx=order[qi],item=BANK[idx];qi++;
+  if(qi>=order.length){order=buildOrder();qi=0;}
+  const idx=order[qi++];const item=BANK[idx];
+  markSeen(idx);saveState();
   $("qno").textContent="ప్రశ్న "+qi;
   $("q").textContent=item[0];
-  const ord=shuffle([1,2,3,4],rng(seed+idx*7919));
   const box=$("opts");box.innerHTML="";
-  ord.forEach(k=>{
+  shuffle([1,2,3,4]).forEach(k=>{
     const b=document.createElement("button");b.className="opt";b.textContent=item[k];
     if(k===1)b.dataset.ok="1";
     b.addEventListener("pointerdown",e=>{e.preventDefault();answer(b,k===1,box);});
@@ -544,59 +941,55 @@ function nextQ(){
   lock=false;
 }
 function answer(b,ok,box){
-  if(lock||now()>=endAt)return;lock=true;
+  if(lock||finished||now()>=endAt)return;lock=true;
   if(ok){R++;b.classList.add("right");beep(880,.12);}
   else{W++;b.classList.add("wrong");beep(180,.2,"square");[...box.children].forEach(x=>{if(x.dataset.ok)x.classList.add("right");else if(x!==b)x.classList.add("dim");});}
   $("gR").textContent=R;$("gW").textContent=W;
-  reportScore(false);
-  setTimeout(()=>{if(now()<endAt)nextQ();},ok?350:1000);
+  saveState();reportScore(false);
+  setTimeout(()=>{if(!finished&&now()<endAt)nextQ();},ok?400:1100);
 }
-/* స్కోర్‌ను ప్రతి 1.5 సెకన్లకు ఒకసారి మాత్రమే పంపు (డేటా ఆదా) */
+/* స్కోర్‌ను 3 సెకన్లకు ఒకసారి మాత్రమే పంపుతుంది – డేటా ఆదా */
 function reportScore(force){
-  if(!amPlayer())return;
+  if(!roomRef||!myId)return;
   const t=Date.now();clearTimeout(sendTimer);
-  if(force||t-lastSent>=1500){lastSent=t;roomRef.child("players/"+myId).update({r:R,w:W});}
-  else sendTimer=setTimeout(()=>reportScore(true),1500-(t-lastSent));
+  if(force||t-lastSent>=3000){lastSent=t;roomRef.child("players/"+myId).update({r:R,w:W}).catch(()=>{});}
+  else sendTimer=setTimeout(()=>reportScore(true),3000-(t-lastSent));
 }
-function timeUp(spect){
-  beep(500,.5,"triangle");
-  reportScore(true);
-  phase="wait";
-  $("myFinal").textContent=spect?"":"మీ స్కోర్: ✔ "+R+"  ✘ "+W;
-  show("waitRes");
-  // హోస్ట్ పేజీ మూసేసినా ఫలితాలు రావడానికి
-  const r=curRound;
-  setTimeout(()=>{if(meta.state==="playing"&&meta.round===r)roomRef.child("meta/state").set("done");},12000+Math.random()*3000);
+function finishGame(already){
+  finished=true;clearTimeout(sendTimer);
+  if(!already){beep(500,.5,"triangle");roomRef.child("players/"+myId).update({r:R,w:W,done:true}).catch(()=>{});}
+  saveState();
+  const acc=R+W?Math.round(R*100/(R+W)):0;
+  $("dMine").innerHTML=`${esc(myName)} గారి స్కోర్${attempt>1?" ("+attempt+"వ సారి)":""}<br><b>✔ ${R}</b> సరైనవి &nbsp; ✘ ${W} తప్పులు<br><span class="small">ఖచ్చితత్వం ${acc}%</span>`;
+  $("dIcon").textContent="⏰";$("dTitle").textContent="మీ ఆట ముగిసింది!";$("dBoardTitle").textContent="📊 ప్రస్తుత ర్యాంకులు";
+  show("done");
+  // ఫలితాలు: పోటీ జరుగుతుంటే 30 సెకన్లకు ఒకసారి ర్యాంకులు, ముగిస్తే తుది ఫలితాలు
+  roomRef.child("meta/state").off();roomRef.child("meta").off();
+  roomRef.child("meta").on("value",s=>{meta=s.val()||meta;loadBoard();});
+  clearInterval(boardTimer);boardTimer=setInterval(()=>{if(meta&&meta.state!=="closed")loadBoard();},30000);
 }
-function renderBoard(list){
-  const myRank=list.findIndex(p=>p.id===myId);
-  let rows=list.slice(0,5);
-  if(myRank>=5)rows.push(list[myRank]);
-  if(!amPlayer())rows=list.slice(0,15);
-  $("board").innerHTML=rows.map(p=>{const i=list.indexOf(p);return `<div class="lr ${p.id===myId?"me":""}"><span>${i+1}. ${esc(p.name)}</span><span>✔ ${p.r}</span></div>`;}).join("");
-}
-
-/* ---------- RESULT ---------- */
-let confettiDone=-1;
-function showResult(refresh){
-  const list=boardList();
-  const top=list[0];
-  const winners=top?list.filter(p=>p.r===top.r&&p.w===top.w):[];
-  $("winTxt").textContent=!top||top.r===0?"ఎవరూ సరైన జవాబు చెప్పలేదు 😅":winners.length>1?"🤝 సమానం! "+winners.map(w=>w.name).join(" & "):"🎉 విజేత: "+top.name+" 🎉";
-  const medals=["🥇","🥈","🥉"];let place=0;
-  $("rank").innerHTML=list.map((p,i)=>{
-    if(i>0&&!(p.r===list[i-1].r&&p.w===list[i-1].w))place=i;
-    const acc=p.r+p.w?Math.round(p.r*100/(p.r+p.w)):0;
-    return `<div class="row ${p.id===myId?"me":""}"><span class="m">${medals[place]||(place+1)}</span><span class="n">${esc(p.name)}</span><span class="s"><b>${p.r}</b> సరైనవి<br>✘ ${p.w} · ${acc}%</span></div>`;
-  }).join("");
-  $("againBtn").style.display=isHost?"":"none";
-  msg("resMsg",isHost?"":"టీచర్ కొత్త ఆట ప్రారంభిస్తే మీ మొబైల్‌లో ఆటోమేటిక్‌గా వస్తుంది.");
-  if(!refresh)show("result");
-  if(confettiDone!==curRound&&top&&top.r>0){confettiDone=curRound;confetti();}
+let confettiDone=false;
+async function loadBoard(){
+  try{
+    const list=rankList((await withTimeout(roomRef.child("players").get(),12000)).val());
+    const closed=meta&&meta.state==="closed";
+    const myRank=list.findIndex(p=>p.id===myId)+1;
+    $("againBtn").style.display=closed?"none":"";
+    if(closed){
+      clearInterval(boardTimer);
+      const top=list[0];const winners=top?list.filter(p=>p.r===top.r&&p.w===top.w):[];
+      $("dIcon").textContent="🏆";
+      $("dTitle").textContent=!top||top.r===0?"పోటీ ముగిసింది":winners.length>1?"🤝 విజేతలు: "+winners.map(w=>w.name).join(" & "):"🎉 విజేత: "+top.name+" 🎉";
+      $("dBoardTitle").textContent="🏁 తుది ఫలితాలు";
+      $("dNote").textContent=myRank?"మీ ర్యాంక్: "+myRank+" / "+list.length:"";
+      if(!confettiDone&&top&&top.r>0){confettiDone=true;confetti();}
+    }else{
+      $("dNote").textContent=(myRank?"ప్రస్తుతం మీ ర్యాంక్: "+myRank+" / "+list.length+". ":"")+"టీచర్ పోటీ ముగించాక తుది ఫలితాలు ఇక్కడే కనిపిస్తాయి.";
+    }
+    $("dBoard").innerHTML=boardHTML(list.slice(0,50),myId,!closed);
+  }catch(e){}
 }
 function confetti(){const cols=["#ffd54a","#00e676","#ff4081","#40c4ff","#ff9100"];for(let i=0;i<70;i++){const c=document.createElement("div");c.className="conf";c.style.left=Math.random()*100+"vw";c.style.background=cols[i%5];c.style.animationDuration=(2+Math.random()*2.5)+"s";c.style.animationDelay=Math.random()*.8+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),5000);}}
-window.addEventListener("beforeunload",e=>{if(isHost&&meta.state==="playing"){e.preventDefault();e.returnValue="";}});
-
 </script>
 </body>
 </html>
